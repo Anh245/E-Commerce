@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { OrderStatus } from '@prisma/client';
+import { OrderStatus, PaymentStatus } from '@prisma/client';
 
 export class OrderApiResponseDto<T> {
   @ApiProperty({
@@ -59,6 +59,12 @@ export class OrderResponseDto {
 
   @ApiProperty()
   currency: string;
+
+  @ApiProperty({ required: false })
+  paymentMethod?: string;
+
+  @ApiProperty({ required: false, enum: PaymentStatus })
+  paymentStatus?: PaymentStatus;
 
   @ApiProperty()
   status: OrderStatus;

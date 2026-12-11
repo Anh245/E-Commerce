@@ -28,6 +28,11 @@ export class PaymentsService {
     const completed = await this.prismaService.payment.findUnique({
       where: { orderId: order.id },
     });
+    if (completed?.paymentMethod === 'COD') {
+      throw new BadRequestException(
+        'Cash-on-delivery orders cannot be paid by card',
+      );
+    }
     if (completed?.status === PaymentStatus.SUCCESS) {
       return {
         success: true,
@@ -191,6 +196,7 @@ export class PaymentsService {
     });
     if (
       !payment ||
+      payment.paymentMethod === 'COD' ||
       intent.metadata.userId !== userId ||
       intent.metadata.paymentId !== payment.id ||
       (payment.transactionId && payment.transactionId !== intent.id) ||

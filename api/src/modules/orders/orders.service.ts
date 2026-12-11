@@ -1,8 +1,10 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import {
@@ -13,6 +15,8 @@ import {
   Order,
   OrderItem,
   OrderStatus,
+  Payment,
+  PaymentStatus,
   Prisma,
   Product,
   User,
@@ -29,10 +33,26 @@ export class OrdersService {
     userId: string,
     createOrderDto: CreateOrderDto,
   ): Promise<OrderApiResponseDto<OrderResponseDto>> {
-    const { items, shippingAddress } = createOrderDto;
+    const { items, paymentMethod, confirmationKey } = createOrderDto;
+    const isCod = paymentMethod === 'COD';
+    const shippingAddress = isCod
+      ? createOrderDto.shippingAddress?.trim()
+      : createOrderDto.shippingAddress;
+    if (isCod && (!shippingAddress || !confirmationKey)) {
+      throw new BadRequestException(
+        'COD requires an address and confirmation key',
+      );
+    }
+    const orderNumber = isCod
+      ? 'cod-' +
+        createHash('sha256')
+          .update(JSON.stringify([userId, confirmationKey]))
+          .digest('hex')
+      : undefined;
 
     // Merge duplicate products before checking and reserving inventory.
     const quantities = new Map<string, number>();
+    const reviewedPrices = new Map<string, Prisma.Decimal>();
     for (const item of items) {
       if (!Number.isInteger(item.quantity) || item.quantity < 1) {
         throw new BadRequestException('Quantity must be a positive integer');
@@ -41,11 +61,54 @@ export class OrdersService {
         item.productId,
         (quantities.get(item.productId) ?? 0) + item.quantity,
       );
+      if (isCod) {
+        if (
+          item.price === undefined ||
+          !Number.isSafeInteger(item.price) ||
+          item.price <= 0
+        ) {
+          throw new BadRequestException(
+            'COD requires a reviewed VND price for every item',
+          );
+        }
+        const price = new Prisma.Decimal(item.price);
+        const previous = reviewedPrices.get(item.productId);
+        if (previous && !previous.equals(price)) {
+          throw new BadRequestException('Conflicting reviewed prices');
+        }
+        reviewedPrices.set(item.productId, price);
+      }
     }
     if (!quantities.size)
       throw new BadRequestException('Order must contain items');
 
     const order = await this.prismaService.$transaction(async (tx) => {
+      if (orderNumber) {
+        // Serialize retries before reserving inventory. orderNumber is unique.
+        await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${orderNumber}, 0))`;
+        const existing = await tx.order.findUnique({
+          where: { orderNumber, userId },
+          include: {
+            orderItems: { include: { product: true } },
+            user: true,
+            payments: true,
+          },
+        });
+        if (existing) {
+          const sameOrder =
+            existing.shippingAddress === shippingAddress &&
+            existing.payments?.paymentMethod === 'COD' &&
+            existing.orderItems.length === quantities.size &&
+            existing.orderItems.every(
+              (item) =>
+                item.quantity === quantities.get(item.productId) &&
+                item.price.equals(reviewedPrices.get(item.productId) ?? -1),
+            );
+          if (!sameOrder)
+            throw new ConflictException('Confirmation key already used');
+          return existing;
+        }
+      }
       const lines: {
         productId: string;
         quantity: number;
@@ -67,10 +130,23 @@ export class OrdersService {
             'Product price has not been converted to VND',
           );
         }
+        if (
+          isCod &&
+          !product.price.equals(reviewedPrices.get(productId) ?? -1)
+        ) {
+          throw new ConflictException('COD review price changed');
+        }
         const reserved = await tx.product.updateMany({
-          where: { id: productId, isActive: true, stock: { gte: quantity } },
+          where: {
+            id: productId,
+            isActive: true,
+            stock: { gte: quantity },
+            ...(isCod ? { price: product.price, currency: 'vnd' } : {}),
+          },
           data: { stock: { decrement: quantity } },
         });
+        if (reserved.count !== 1 && isCod)
+          throw new ConflictException('COD review price or stock changed');
         if (reserved.count !== 1)
           throw new BadRequestException('Insufficient stock');
         lines.push({ productId, quantity, price: product.price });
@@ -80,17 +156,42 @@ export class OrdersService {
         where: { userId, checkedOut: false },
         orderBy: { createdAt: 'desc' },
       });
-      return tx.order.create({
+      const created = await tx.order.create({
         data: {
           userId,
-          status: OrderStatus.PENDING,
+          status: isCod ? OrderStatus.PROCESSING : OrderStatus.PENDING,
+          ...(orderNumber
+            ? {
+                orderNumber,
+                payments: {
+                  create: {
+                    userId,
+                    amount: total,
+                    currency: 'vnd',
+                    paymentMethod: 'COD',
+                    status: PaymentStatus.PENDING,
+                  },
+                },
+              }
+            : {}),
           totalAmount: total,
           shippingAddress,
           cartId: cart?.id,
           orderItems: { create: lines },
         },
-        include: { orderItems: { include: { product: true } }, user: true },
+        include: {
+          orderItems: { include: { product: true } },
+          user: true,
+          payments: true,
+        },
       });
+      if (isCod && cart) {
+        await tx.cart.update({
+          where: { id: cart.id },
+          data: { checkedOut: true },
+        });
+      }
+      return created;
     });
 
     return this.wrap(order);
@@ -126,6 +227,7 @@ export class OrdersService {
             },
           },
           user: true,
+          payments: true,
         },
         orderBy: { createdAt: 'desc' },
       }),
@@ -173,6 +275,7 @@ export class OrdersService {
             },
           },
           user: true,
+          payments: true,
         },
         orderBy: { createdAt: 'desc' },
       }),
@@ -204,6 +307,7 @@ export class OrdersService {
           },
         },
         user: true,
+        payments: true,
       },
     });
 
@@ -245,6 +349,7 @@ export class OrdersService {
           },
         },
         user: true,
+        payments: true,
       },
     });
 
@@ -264,6 +369,7 @@ export class OrdersService {
       include: {
         orderItems: true,
         user: true,
+        payments: true,
       },
     });
     if (!order) {
@@ -305,6 +411,7 @@ export class OrdersService {
             },
           },
           user: true,
+          payments: true,
         },
       });
     });
@@ -315,6 +422,7 @@ export class OrdersService {
     order: Order & {
       orderItems: (OrderItem & { product: Product })[];
       user: User;
+      payments?: Payment | null;
     },
   ): OrderApiResponseDto<OrderResponseDto> {
     return {
@@ -328,6 +436,7 @@ export class OrdersService {
     order: Order & {
       orderItems: (OrderItem & { product: Product })[];
       user: User;
+      payments?: Payment | null;
     },
   ): OrderResponseDto {
     return {
@@ -336,6 +445,10 @@ export class OrdersService {
       status: order.status,
       total: Number(order.totalAmount),
       currency: order.currency,
+      ...(order.payments?.paymentMethod && {
+        paymentMethod: order.payments.paymentMethod,
+      }),
+      ...(order.payments && { paymentStatus: order.payments.status }),
       shippingAddress: order.shippingAddress ?? '',
       items: order.orderItems.map((item) => ({
         id: item.id,

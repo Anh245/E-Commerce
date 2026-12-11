@@ -12,6 +12,13 @@ describe('PaymentsService payment integrity', () => {
   let stripe: ReturnType<typeof makeStripe>;
   let payment: Payment;
   let intent: Stripe.PaymentIntent;
+  it('does not create a Stripe intent for COD', async () => {
+    payment.paymentMethod = 'COD';
+    await expect(
+      service.createPaymentIntent('user-1', { orderId: 'order-1' }),
+    ).rejects.toThrow('Cash-on-delivery orders cannot be paid by card');
+    expect(stripe.paymentIntents.create).not.toHaveBeenCalled();
+  });
   function makeStripe() {
     return {
       paymentIntents: {

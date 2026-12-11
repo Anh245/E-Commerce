@@ -5,8 +5,15 @@ import { PrismaService } from '../../prisma/prisma.service';
 describe('OrdersService authoritative pricing and inventory', () => {
   let db: ReturnType<typeof makeDatabase>;
   let service: OrdersService;
+  const cod = {
+    paymentMethod: 'COD' as const,
+    confirmationKey: 'add11483-cada-4885-9c6a-550de212d490',
+    shippingAddress: 'Test address',
+    items: [{ productId: 'product-1', quantity: 2, price: 12340 }],
+  };
   function makeDatabase() {
     const models = {
+      $queryRaw: jest.fn().mockResolvedValue([{ '?column?': 1 }]),
       product: {
         findUnique: jest.fn().mockResolvedValue({
           id: 'product-1',
@@ -17,13 +24,17 @@ describe('OrdersService authoritative pricing and inventory', () => {
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
         update: jest.fn(),
       },
-      cart: { findFirst: jest.fn().mockResolvedValue(null) },
+      cart: {
+        findFirst: jest.fn().mockResolvedValue(null),
+        update: jest.fn().mockResolvedValue({}),
+      },
       payment: {
         findUnique: jest
           .fn<Promise<{ id: string } | null>, [unknown]>()
           .mockResolvedValue(null),
       },
       order: {
+        findUnique: jest.fn().mockResolvedValue(null),
         create: jest.fn(
           ({
             data,
@@ -31,12 +42,21 @@ describe('OrdersService authoritative pricing and inventory', () => {
             data: {
               totalAmount: Prisma.Decimal;
               orderItems: { create: { price: Prisma.Decimal }[] };
+              payments?: {
+                create: {
+                  paymentMethod: string;
+                  status: string;
+                  amount: Prisma.Decimal;
+                };
+              };
+              orderNumber?: string;
             };
           }) =>
             Promise.resolve({
               ...data,
               id: 'order-1',
               orderItems: [],
+              payments: data.payments?.create,
               user: null,
             }),
         ),
@@ -93,6 +113,62 @@ describe('OrdersService authoritative pricing and inventory', () => {
         shippingAddress: 'Test',
       }),
     ).rejects.toThrow('Insufficient stock');
+    expect(db.order.create).not.toHaveBeenCalled();
+  });
+  it('records a confirmed COD order with an unpaid payment and closes its cart', async () => {
+    db.cart.findFirst.mockResolvedValue({ id: 'cart-1' });
+    const response = await service.create('user-1', cod);
+    const data = db.order.create.mock.calls[0][0].data;
+    expect(data.orderNumber).toMatch(/^cod-[a-f0-9]{64}$/);
+    expect(data.payments?.create.amount.toString()).toBe('24680');
+    expect(response.data).toMatchObject({
+      status: 'PROCESSING',
+      paymentMethod: 'COD',
+      paymentStatus: 'PENDING',
+      total: 24680,
+    });
+    expect(db.cart.update).toHaveBeenCalledWith({
+      where: { id: 'cart-1' },
+      data: { checkedOut: true },
+    });
+  });
+  it('returns an existing COD order on retry without reserving stock again', async () => {
+    db.order.findUnique.mockResolvedValue({
+      id: 'existing-cod',
+      shippingAddress: cod.shippingAddress,
+      status: 'PROCESSING',
+      totalAmount: new Prisma.Decimal('24680'),
+      currency: 'vnd',
+      orderItems: [
+        {
+          productId: 'product-1',
+          quantity: 2,
+          price: new Prisma.Decimal('12340'),
+          product: { name: 'Test product' },
+        },
+      ],
+      payments: { paymentMethod: 'COD', status: 'PENDING' },
+    });
+    const response = await service.create('user-1', cod);
+    expect(response.data.id).toBe('existing-cod');
+    expect(db.$queryRaw).toHaveBeenCalledTimes(1);
+    expect(db.product.updateMany).not.toHaveBeenCalled();
+    expect(db.order.create).not.toHaveBeenCalled();
+    await expect(
+      service.create('user-1', {
+        ...cod,
+        shippingAddress: 'Different address',
+      }),
+    ).rejects.toThrow('Confirmation key already used');
+  });
+  it('requires a fresh COD review when the subtotal uses a stale price', async () => {
+    await expect(
+      service.create('user-1', {
+        ...cod,
+        items: [{ productId: 'product-1', quantity: 2, price: 10000 }],
+      }),
+    ).rejects.toThrow('COD review price changed');
+    expect(db.product.updateMany).not.toHaveBeenCalled();
     expect(db.order.create).not.toHaveBeenCalled();
   });
   it.each([0, -1, 1.5])('rejects invalid quantity %s', async (quantity) => {

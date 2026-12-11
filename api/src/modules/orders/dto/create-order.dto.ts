@@ -4,11 +4,13 @@ import {
   IsArray,
   ArrayNotEmpty,
   IsInt,
+  IsIn,
   Min,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
+  IsUUID,
   ValidateNested,
 } from 'class-validator';
 
@@ -49,4 +51,14 @@ export class CreateOrderDto {
   @IsOptional()
   @IsString()
   shippingAddress: string;
+
+  @ApiProperty({ required: false, enum: ['STRIPE', 'COD'] })
+  @IsOptional()
+  @IsIn(['STRIPE', 'COD'])
+  paymentMethod?: 'STRIPE' | 'COD';
+
+  @ApiProperty({ required: false, description: 'Confirmation key for COD' })
+  @IsOptional()
+  @IsUUID('4')
+  confirmationKey?: string;
 }

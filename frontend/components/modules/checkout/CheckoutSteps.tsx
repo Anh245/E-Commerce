@@ -6,12 +6,14 @@ import { Check } from "lucide-react";
 
 export default function CheckoutSteps({
   currentStep,
+  reviewing = false,
 }: {
   currentStep: number;
+  reviewing?: boolean;
 }) {
   const steps = [
     { number: 1, title: "Thanh toán" },
-    { number: 2, title: "Đang xử lý" },
+    { number: 2, title: reviewing ? "Xác nhận" : "Đang xử lý" },
     { number: 3, title: "Hoàn thành" },
   ];
 

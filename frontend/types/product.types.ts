@@ -8,6 +8,7 @@ export interface Product {
   //   imageUrl: string;
   quantity: number;
   stock: number;
+  isActive?: boolean;
   sku: string;
   imageUrl: string | null;
   category: string;

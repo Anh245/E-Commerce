@@ -85,6 +85,9 @@ export default function OrdersPage() {
                   <div className={styles.orderTop}>
                     <div>
                       <p className={styles.orderId}>Đơn hàng #{o.id?.slice(0, 8)}</p>
+                      {o.paymentMethod === "COD" && <p className={styles.orderDate}>
+                        Thanh toán khi nhận hàng{ o.paymentStatus === "PENDING" ? " · Chờ thu tiền" : ""}
+                      </p>}
                       <p className={styles.orderDate}>{new Date(o.createdAt).toLocaleDateString("vi-VN", { year: "numeric", month: "long", day: "numeric" })}</p>
                     </div>
                     <div className={styles.orderRight}>

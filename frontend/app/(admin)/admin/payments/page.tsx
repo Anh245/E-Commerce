@@ -6,7 +6,7 @@ import { PaymentService } from "@/services/api/payment.service";
 import { useEffect, useState } from "react";
 
 const STATUS_CLASS: Record<string, string> = {
-  COMPLETED: "badge-delivered", PENDING: "badge-pending", FAILED: "badge-cancelled",
+  SUCCESS: "badge-delivered", COMPLETED: "badge-delivered", PENDING: "badge-pending", FAILED: "badge-cancelled",
 };
 
 export default function AdminPaymentsPage() {
@@ -41,7 +41,11 @@ export default function AdminPaymentsPage() {
                   <tr key={p.id}>
                     <td><code style={{ fontSize: "0.78rem" }}>#{p.id?.slice(0, 8)}</code></td>
                     <td><code style={{ fontSize: "0.78rem" }}>#{p.orderId?.slice(0, 8)}</code></td>
-                    <td style={{ fontSize: "0.85rem" }}>{(p.paymentMethod ?? p.method)?.toUpperCase() === "STRIPE" ? "Thẻ qua Stripe" : p.paymentMethod ?? p.method ?? "—"}</td>
+                    <td style={{ fontSize: "0.85rem" }}>
+                      {(p.paymentMethod ?? p.method) === "COD" ? "Thanh toán khi nhận hàng"
+                        : (p.paymentMethod ?? p.method)?.toUpperCase() === "STRIPE" ? "Thẻ qua Stripe"
+                        : p.paymentMethod ?? p.method ?? "—"}
+                    </td>
                     <td style={{ fontWeight: 600 }}>{formatMoney(p.amount ?? 0, p.currency ?? "usd")}</td>
                     <td><span className={`admin-badge ${STATUS_CLASS[p.status] ?? ""}`}>{statusLabel(p.status)}</span></td>
                     <td style={{ fontSize: "0.82rem", color: "var(--admin-text-muted)" }}>{new Date(p.createdAt).toLocaleDateString("vi-VN")}</td>
