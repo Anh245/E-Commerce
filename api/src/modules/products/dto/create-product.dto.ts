@@ -3,7 +3,7 @@ import { Type } from 'class-transformer';
 import {
   IsBoolean,
   IsNotEmpty,
-  IsNumber,
+  Max,
   IsInt,
   IsUrl,
   IsOptional,
@@ -33,13 +33,12 @@ export class CreateProductDto {
   description: string;
 
   @ApiProperty({
-    description: 'Price of the product ',
-    example: 99.99,
+    description: 'Price in whole Vietnamese đồng',
+    example: 250000,
     minimum: 0,
   })
-  @IsNumber({
-    maxDecimalPlaces: 2,
-  })
+  @IsInt()
+  @Max(999999999999)
   @Min(0)
   @Type(() => Number)
   price: number;

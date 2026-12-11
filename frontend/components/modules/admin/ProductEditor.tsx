@@ -74,7 +74,7 @@ export default function ProductEditor({ product, onClose, onChanged }: {
               <option value={product.categoryId}>{product.category}</option>}
             {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
           </select></label>
-          <label>Giá (USD)<input className="admin-input" name="price" type="number" min="0" step="0.01" required defaultValue={product?.price} /></label>
+          <label>Giá (VND)<input className="admin-input" name="price" type="number" min="0" step="1" required defaultValue={product?.price} /></label>
           <label>Tồn kho<input className="admin-input" name="stock" type="number" min="0" step="1" required defaultValue={product?.stock ?? 0} /></label>
           <label>Ảnh sản phẩm {product?.imageUrl ? "(chọn để thay ảnh hiện tại)" : "(bắt buộc)"} — JPEG, PNG hoặc WebP, tối đa 5 MB
             <input type="file" required={!product?.imageUrl} accept="image/jpeg,image/png,image/webp" onChange={(event) => {

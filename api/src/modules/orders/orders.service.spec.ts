@@ -11,7 +11,8 @@ describe('OrdersService authoritative pricing and inventory', () => {
         findUnique: jest.fn().mockResolvedValue({
           id: 'product-1',
           isActive: true,
-          price: new Prisma.Decimal('12.34'),
+          currency: 'vnd',
+          price: new Prisma.Decimal('12340'),
         }),
         updateMany: jest.fn().mockResolvedValue({ count: 1 }),
         update: jest.fn(),
@@ -67,8 +68,8 @@ describe('OrdersService authoritative pricing and inventory', () => {
       shippingAddress: 'Test address',
     });
     const created = db.order.create.mock.calls[0][0].data;
-    expect(created.totalAmount.toString()).toBe('24.68');
-    expect(created.orderItems.create[0].price.toString()).toBe('12.34');
+    expect(created.totalAmount.toString()).toBe('24680');
+    expect(created.orderItems.create[0].price.toString()).toBe('12340');
   });
   it('merges duplicate products and reserves the combined quantity conditionally', async () => {
     await service.create('user-1', {

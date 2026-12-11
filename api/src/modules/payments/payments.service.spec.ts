@@ -44,10 +44,12 @@ describe('PaymentsService payment integrity', () => {
             id: 'order-1',
             userId: 'user-1',
             status: 'PENDING',
+            currency: 'usd',
             totalAmount: new Prisma.Decimal('19.99'),
           } as Order),
         findUniqueOrThrow: jest.fn().mockResolvedValue({
           id: 'order-1',
+          currency: 'usd',
           totalAmount: new Prisma.Decimal('19.99'),
           cartId: 'cart-1',
         }),
@@ -102,7 +104,7 @@ describe('PaymentsService payment integrity', () => {
       status: 'requires_payment_method',
       client_secret: 'test-secret',
       metadata: { orderId: 'order-1', userId: 'user-1', paymentId: 'pay-1' },
-    } as Stripe.PaymentIntent;
+    } as unknown as Stripe.PaymentIntent;
     stripe = makeStripe();
     (Stripe as unknown as jest.Mock).mockImplementation(() => stripe);
     db = makeDatabase();
@@ -128,6 +130,42 @@ describe('PaymentsService payment integrity', () => {
     );
     expect(result.data.amount).toBe(19.99);
   });
+  it('charges and settles a VND order in whole đồng', async () => {
+    const total = new Prisma.Decimal(250000);
+    payment.amount = total;
+    payment.currency = 'vnd';
+    intent.currency = 'vnd';
+    intent.amount = 250000;
+    intent.amount_received = 250000;
+    intent.status = 'succeeded';
+    db.order.findFirst.mockResolvedValue({
+      id: 'order-1',
+      status: 'PENDING',
+      currency: 'vnd',
+      totalAmount: total,
+    } as Order);
+    db.order.findUniqueOrThrow.mockResolvedValue({
+      currency: 'vnd',
+      totalAmount: total,
+    });
+
+    const result = await service.createPaymentIntent('user-1', {
+      orderId: 'order-1',
+      currency: 'usd',
+    });
+
+    expect(stripe.paymentIntents.create).toHaveBeenCalledWith(
+      expect.objectContaining({ amount: 250000, currency: 'vnd' }),
+      { idempotencyKey: 'payment-pay-1' },
+    );
+    expect(result.data).toMatchObject({
+      paid: true,
+      amount: 250000,
+      currency: 'vnd',
+    });
+    expect(payment.status).toBe('SUCCESS');
+  });
+
   it('reuses the saved intent after retries instead of creating another charge', async () => {
     await service.createPaymentIntent('user-1', { orderId: 'order-1' });
     await service.createPaymentIntent('user-1', { orderId: 'order-1' });
@@ -164,6 +202,7 @@ describe('PaymentsService payment integrity', () => {
     db.order.findFirst.mockResolvedValueOnce({
       id: 'order-1',
       status: 'PENDING',
+      currency: 'usd',
       totalAmount: new Prisma.Decimal('.01'),
     } as Order);
     await expect(

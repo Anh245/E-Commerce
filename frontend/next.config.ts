@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
 
   images: {
     remotePatterns: [
+      ...["/g/**", "/collect/**", "/live/**"].map((pathname) => ({
+        protocol: "https" as const,
+        hostname: "img.lazcdn.com",
+        port: "",
+        pathname,
+        search: "",
+      })),
       {
         protocol: "https",
         hostname: "images.unsplash.com",

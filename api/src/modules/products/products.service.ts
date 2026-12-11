@@ -96,6 +96,7 @@ export class ProductsService {
 
     if (updateProductDto && updateProductDto.price !== undefined) {
       updateData.price = new Prisma.Decimal(updateProductDto.price);
+      updateData.currency = 'vnd';
     }
 
     const updateProduct = await this.prismaService.product.update({

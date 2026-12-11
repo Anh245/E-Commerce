@@ -13,7 +13,9 @@ export interface Order {
   userId: string;
   cartItems: OrderItem[];
   shippingAddress: string;
-  totalAmount: number;
+  totalAmount?: number;
+  total: number;
+  currency: string;
   status: string;
   createdAt: string;
   updatedAt: string;

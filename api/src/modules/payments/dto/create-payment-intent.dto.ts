@@ -17,8 +17,8 @@ export class CreatePaymentIntentDto {
 
   @IsOptional()
   @IsString()
-  @IsIn(['usd'])
-  currency?: string = 'usd';
+  @IsIn(['usd', 'vnd'])
+  currency?: string;
 
   @IsOptional()
   @IsString()

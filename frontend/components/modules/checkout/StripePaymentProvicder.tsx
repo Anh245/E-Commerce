@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import {
   Elements,
   PaymentElement,
@@ -46,11 +47,13 @@ export function StripePaymentProvicder({
 
 export function StripePaymentForm({
   amount,
+  currency,
   orderId,
   onSuccess,
   onError,
 }: {
   amount: number;
+  currency: string;
   orderId: string;
   onSuccess: (paymentIntent: string) => Promise<void>;
   onError: (error: string) => void;
@@ -105,7 +108,7 @@ export function StripePaymentForm({
               Đang xử lý…
             </>
           ) : (
-            `Thanh toán $${amount.toFixed(2)}`
+            `Thanh toán ${formatMoney(amount, currency)}`
           )}
         </button>
       </div>

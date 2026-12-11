@@ -1,4 +1,6 @@
 "use client";
+import { formatMoney } from "@/utils/money";
+import { isLazadaProductImage } from "@/utils/product-image";
 
 //import { styles } from "next/dist/client/components/styles/access-error-styles";
 import React, { useState } from "react";
@@ -44,6 +46,7 @@ const ProductDetail = ({ product }: { product: Product }) => {
         <div className={styles.grid}>
           <div className={styles.imageWrapper}>
             <Image
+              unoptimized={isLazadaProductImage(product.imageUrl)}
               src={
                 product.imageUrl?.trim() ||
                 "https://images.unsplash.com/photo-1677668802628-63089ed265e8?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
@@ -58,7 +61,7 @@ const ProductDetail = ({ product }: { product: Product }) => {
           <div className={styles.info}>
             <span className={styles.category}>{product.category}</span>
             <h1 className={styles.title}>{product.name}</h1>
-            <p className={styles.price}>{product.price.toFixed(2)}</p>
+            <p className={styles.price}>{formatMoney(product.price)}</p>
             <span
               className={`${styles.stock} ${!isInStock ? styles.outOfStock : ""}`}
             >

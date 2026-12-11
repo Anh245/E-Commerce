@@ -26,7 +26,7 @@ describe('ProductsController multipart product form', () => {
     name: 'Test product',
     description: 'Test description',
     sku: 'TEST-1',
-    price: '12.34',
+    price: '12340',
     stock: '2',
     categoryId: 'category-1',
   };
@@ -96,7 +96,7 @@ describe('ProductsController multipart product form', () => {
     expect(products.create).toHaveBeenCalledWith(
       expect.objectContaining({
         name: 'Test product',
-        price: 12.34,
+        price: 12340,
         stock: 2,
         imageUrl: 'https://images.example.test/products/new.webp',
       }),
@@ -106,7 +106,7 @@ describe('ProductsController multipart product form', () => {
     await request(app.getHttpServer())
       .post('/api/v1/products')
       .set('Authorization', 'Bearer admin')
-      .send({ ...fields, price: 12.34, stock: 2 })
+      .send({ ...fields, price: 12340, stock: 2 })
       .expect(400);
     expect(products.create).not.toHaveBeenCalled();
   });

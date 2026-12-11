@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import React from "react";
 import Header from "@/components/modules/landing/Header";
 import Footer from "@/components/modules/landing/Footer";
@@ -70,7 +71,7 @@ export default function WishlistPage() {
                     <Link href={`/${product.id}`} className={styles.productName}>
                       {product.name}
                     </Link>
-                    <p className={styles.price}>${Number(product.price).toFixed(2)}</p>
+                    <p className={styles.price}>{formatMoney(product.price)}</p>
                     <button
                       onClick={() => {
                         addProductToCart(product);

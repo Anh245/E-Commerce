@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import AdminHeader from "@/components/modules/admin/AdminHeader";
 import { ArrowLeft, CheckCircle2, Circle, Truck, Package } from "lucide-react";
@@ -89,7 +90,7 @@ export default function AdminOrderDetailPage({ params }: { params: { id: string 
               <h3 style={{ fontWeight: 600, marginBottom: "1rem", fontSize: "0.95rem" }}>Summary</h3>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.75rem" }}>
                 <span style={{ color: "var(--admin-text-muted)", fontSize: "0.875rem" }}>Total</span>
-                <span style={{ fontWeight: 700 }}>${Number(order.totalAmount || 0).toFixed(2)}</span>
+                <span style={{ fontWeight: 700 }}>{formatMoney(order.total ?? order.totalAmount ?? 0, order.currency ?? "usd")}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "1.25rem" }}>
                 <span style={{ color: "var(--admin-text-muted)", fontSize: "0.875rem" }}>Status</span>

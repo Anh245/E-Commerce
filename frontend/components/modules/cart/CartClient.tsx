@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import React from "react";
 import styles from "./cart.module.scss";
 import { useCart } from "@/hooks/useCart";
@@ -15,8 +16,6 @@ import {
 import Link from "next/link";
 import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
-
-const FREE_SHIPPING_THRESHOLD = 150;
 
 const CartClient = () => {
   const router = useRouter();
@@ -56,11 +55,6 @@ const CartClient = () => {
     );
   }
 
-  const shippingCost = totalPrice >= FREE_SHIPPING_THRESHOLD ? 0 : 15;
-  const finalTotal = totalPrice + (totalPrice > 0 ? shippingCost : 0);
-  const progressPercent = Math.min(100, Math.round((totalPrice / FREE_SHIPPING_THRESHOLD) * 100));
-  const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - totalPrice);
-
   return (
     <section className={styles.section}>
       <div className={styles.container}>
@@ -82,27 +76,6 @@ const CartClient = () => {
           </span>
         </div>
 
-        {/* Free Shipping Meter */}
-        <div className={styles.shippingMeter}>
-          <div className={styles.meterText}>
-            {remainingForFreeShipping === 0 ? (
-              <span className={styles.freeAchieved}>
-                🎉 <strong>Congratulations!</strong> You unlocked <strong>Free Express Shipping</strong>!
-              </span>
-            ) : (
-              <span>
-                Add <strong>${remainingForFreeShipping.toFixed(2)}</strong> more to get <strong>Free Express Shipping</strong>!
-              </span>
-            )}
-          </div>
-          <div className={styles.progressBar}>
-            <div
-              className={styles.progressFill}
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-        </div>
-
         {/* Content 2-column Grid */}
         <div className={styles.content}>
           {/* Left: Cart Items List */}
@@ -120,19 +93,13 @@ const CartClient = () => {
               {/* Subtotal */}
               <div className={styles.summaryRow}>
                 <span>Subtotal ({totalItems} items)</span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span>{formatMoney(totalPrice)}</span>
               </div>
 
               {/* Shipping */}
               <div className={styles.summaryRow}>
                 <span>Shipping</span>
-                <span>
-                  {shippingCost === 0 ? (
-                    <span className={styles.freeBadge}>FREE</span>
-                  ) : (
-                    `$${shippingCost.toFixed(2)}`
-                  )}
-                </span>
+                <span className={styles.freeBadge}>FREE</span>
               </div>
 
               <hr className={styles.divider} />
@@ -143,7 +110,7 @@ const CartClient = () => {
                   <span>Total</span>
                   <small>VAT included</small>
                 </div>
-                <span className={styles.finalPrice}>${finalTotal.toFixed(2)}</span>
+                <span className={styles.finalPrice}>{formatMoney(totalPrice)}</span>
               </div>
 
               {/* Checkout Button */}

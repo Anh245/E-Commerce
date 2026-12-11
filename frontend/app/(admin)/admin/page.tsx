@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import AdminHeader from "@/components/modules/admin/AdminHeader";
 import { TrendingUp, ShoppingBag, Users, Package, ArrowUpRight, ArrowDownRight, Eye } from "lucide-react";
@@ -15,7 +16,7 @@ const STATUS_CLASS: Record<string, string> = {
 export default function AdminDashboardPage() {
   const [orders, setOrders] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [stats, setStats] = useState({ totalRevenue: 0, totalOrders: 0, totalUsers: 0, totalProducts: 0 });
+  const [stats, setStats] = useState({ orderTotals: {} as Record<string, number>, totalOrders: 0, totalUsers: 0, totalProducts: 0 });
 
   useEffect(() => {
     const fetchData = async () => {
@@ -29,8 +30,12 @@ export default function AdminDashboardPage() {
           const data = ordersRes.value;
           const list: any[] = data.data ?? [];
           setOrders(list.slice(0, 8));
-          const rev = list.reduce((sum: number, o: any) => sum + (o.totalAmount || 0), 0);
-          setStats((p) => ({ ...p, totalOrders: data.total ?? list.length, totalRevenue: rev }));
+          const orderTotals: Record<string, number> = {};
+          for (const order of data.data ?? []) {
+            const currency = order.currency ?? "usd";
+            orderTotals[currency] = (orderTotals[currency] ?? 0) + Number(order.total ?? order.totalAmount ?? 0);
+          }
+          setStats((p) => ({ ...p, totalOrders: data.total ?? list.length, orderTotals }));
         }
         if (usersRes.status === "fulfilled") {
           const users = usersRes.value;
@@ -47,7 +52,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   const STAT_CARDS = [
-    { label: "Total Revenue", value: "$" + stats.totalRevenue.toLocaleString(), change: "+12.5% this month", up: true,  icon: TrendingUp,  iconColor: "#059669", iconBg: "#dcfce7" },
+    { label: "Recent Order Totals", value: Object.entries(stats.orderTotals).map(([currency, amount]) => formatMoney(amount, currency)).join(" / ") || formatMoney(0), change: "Latest 8 orders", up: true,  icon: TrendingUp,  iconColor: "#059669", iconBg: "#dcfce7" },
     { label: "Total Orders",  value: String(stats.totalOrders),               change: "+8.3% this month",  up: true,  icon: ShoppingBag, iconColor: "#2563eb", iconBg: "#dbeafe" },
     { label: "Total Users",   value: String(stats.totalUsers),                change: "+15.2% this month", up: true,  icon: Users,       iconColor: "#7c3aed", iconBg: "#ede9fe" },
     { label: "Products",      value: String(stats.totalProducts),             change: "Manage stock",      up: false, icon: Package,     iconColor: "#d97706", iconBg: "#fef3c7" },
@@ -108,7 +113,7 @@ export default function AdminDashboardPage() {
                     <tr key={order.id}>
                       <td><span style={{ fontFamily: "monospace", fontSize: "0.8rem", color: "var(--admin-text-muted)" }}>{"#" + order.id.slice(0, 8)}</span></td>
                       <td style={{ fontSize: "0.85rem" }}>{(order.userId ?? "").slice(0, 12) + "…"}</td>
-                      <td style={{ fontWeight: 600 }}>{"$" + Number(order.totalAmount ?? 0).toFixed(2)}</td>
+                      <td style={{ fontWeight: 600 }}>{formatMoney(order.total ?? order.totalAmount ?? 0, order.currency ?? "usd")}</td>
                       <td><span className={"admin-badge " + (STATUS_CLASS[order.status] ?? "")}>{order.status}</span></td>
                       <td style={{ color: "var(--admin-text-muted)", fontSize: "0.82rem" }}>{fmt(order.createdAt)}</td>
                       <td>

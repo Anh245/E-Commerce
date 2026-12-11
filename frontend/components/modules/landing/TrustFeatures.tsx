@@ -6,8 +6,8 @@ import styles from "./trust-features.module.scss";
 const FEATURES = [
   {
     icon: Truck,
-    title: "Free Express Shipping",
-    desc: "On all orders over $150. Fast, tracked worldwide delivery.",
+    title: "Free Shipping",
+    desc: "Shipping is free at checkout.",
     color: "#6366f1",
     bgColor: "#eef2ff",
   },

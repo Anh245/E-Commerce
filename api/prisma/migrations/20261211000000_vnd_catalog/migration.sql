@@ -1,0 +1,11 @@
+BEGIN;
+ALTER TABLE "products" ADD COLUMN "currency" TEXT NOT NULL DEFAULT 'usd',
+  ALTER COLUMN "price" TYPE DECIMAL(14, 2);
+ALTER TABLE "products" ALTER COLUMN "currency" SET DEFAULT 'vnd';
+ALTER TABLE "orders" ADD COLUMN "currency" TEXT NOT NULL DEFAULT 'usd',
+  ALTER COLUMN "totalAmount" TYPE DECIMAL(14, 2);
+ALTER TABLE "orders" ALTER COLUMN "currency" SET DEFAULT 'vnd';
+ALTER TABLE "orderItems" ALTER COLUMN "price" TYPE DECIMAL(14, 2);
+ALTER TABLE "payments" ALTER COLUMN "amount" TYPE DECIMAL(14, 2),
+  ALTER COLUMN "currency" SET DEFAULT 'vnd';
+COMMIT;

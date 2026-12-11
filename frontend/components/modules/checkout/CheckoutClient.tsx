@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 
 import { useEffect, useRef, useState } from "react";
 import { isAxiosError } from "axios";
@@ -19,6 +20,7 @@ export default function CheckoutClient() {
   const router = useRouter();
   const [orderId, setOrderId] = useState("");
   const [amount, setAmount] = useState<number | null>(null);
+  const [currency, setCurrency] = useState("vnd");
   const [clientSecret, setClientSecret] = useState("");
   const [shippingAddress, setShippingAddress] = useState("");
   const [error, setError] = useState("");
@@ -69,9 +71,10 @@ export default function CheckoutClient() {
       }
       pendingOrderId.current = id;
       setOrderId(id);
-      const response = await PaymentService.createPaymentIntent({ orderId: id, currency: "usd" });
+      const response = await PaymentService.createPaymentIntent({ orderId: id });
       if (!response.success) throw new Error(response.message || "Không chuẩn bị được thanh toán.");
       setAmount(response.data.amount);
+      setCurrency(response.data.currency);
       if (response.data.paid) { await complete(); return; }
       if (!response.data.clientSecret) throw new Error("Không nhận được phiên thanh toán.");
       setClientSecret(response.data.clientSecret);
@@ -112,11 +115,11 @@ export default function CheckoutClient() {
               {busy ? "Đang chuẩn bị…" : orderId ? "Thử lại thanh toán" : "Tiếp tục thanh toán"}
             </button>}
           {clientSecret && amount !== null && <StripePaymentProvicder clientSecret={clientSecret}>
-            <StripePaymentForm orderId={orderId} amount={amount} onSuccess={confirm} onError={setError} />
+            <StripePaymentForm orderId={orderId} amount={amount} currency={currency} onSuccess={confirm} onError={setError} />
           </StripePaymentProvicder>}
           <div className={styles.summary}>
             <h3>Tóm tắt đơn hàng</h3>
-            <div className={styles.summaryRow}><span>Sản phẩm ({items.length})</span><span>${(amount ?? totalPrice).toFixed(2)} USD</span></div>
+            <div className={styles.summaryRow}><span>Sản phẩm ({items.length})</span><span>{formatMoney(amount ?? totalPrice, currency)}</span></div>
             <div className={styles.summaryRow}><span>Phí vận chuyển</span><span>Miễn phí</span></div>
             <p>Giá thanh toán được xác nhận từ đơn hàng trên máy chủ.</p>
           </div>

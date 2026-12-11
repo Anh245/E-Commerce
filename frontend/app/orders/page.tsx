@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import Header from "@/components/modules/landing/Header";
 import Footer from "@/components/modules/landing/Footer";
@@ -87,7 +88,7 @@ export default function OrdersPage() {
                     </div>
                     <div className={styles.orderRight}>
                       <span className={`admin-badge ${STATUS_CLASS[o.status] ?? ""}`}>{o.status}</span>
-                      <span className={styles.amount}>${Number(o.totalAmount ?? 0).toFixed(2)}</span>
+                      <span className={styles.amount}>{formatMoney(o.total ?? o.totalAmount ?? 0, o.currency ?? "usd")}</span>
                     </div>
                   </div>
                   <div className={styles.orderBottom}>

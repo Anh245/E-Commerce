@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import AdminHeader from "@/components/modules/admin/AdminHeader";
 import { Plus, Pencil, Trash2, Search, Filter } from "lucide-react";
@@ -88,7 +89,7 @@ export default function AdminProductsPage() {
                     </td>
                     <td><code style={{ fontSize: "0.78rem", color: "var(--admin-text-muted)" }}>{p.sku}</code></td>
                     <td style={{ color: "var(--admin-text-muted)", fontSize: "0.85rem" }}>{p.category}</td>
-                    <td style={{ fontWeight: 600 }}>{"$" + Number(p.price).toFixed(2)}</td>
+                    <td style={{ fontWeight: 600 }}>{formatMoney(p.price)}</td>
                     <td>{getStockBadge(p.stock)}</td>
                     <td>
                       <div style={{ display: "flex", gap: "0.375rem" }}>

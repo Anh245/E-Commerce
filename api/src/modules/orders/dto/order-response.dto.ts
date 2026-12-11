@@ -58,6 +58,9 @@ export class OrderResponseDto {
   total: number;
 
   @ApiProperty()
+  currency: string;
+
+  @ApiProperty()
   status: OrderStatus;
   @ApiProperty()
   shippingAddress: string;

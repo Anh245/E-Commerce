@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import AdminHeader from "@/components/modules/admin/AdminHeader";
 import { Eye, Pencil } from "lucide-react";
@@ -71,7 +72,7 @@ export default function AdminOrdersPage() {
                   <tr key={o.id}>
                     <td><code style={{ fontSize: "0.78rem", color: "var(--admin-text-muted)" }}>{"#" + (o.id ?? "").slice(0, 8)}</code></td>
                     <td style={{ fontSize: "0.82rem", color: "var(--admin-text-muted)" }}>{(o.userId ?? "").slice(0, 12) + "…"}</td>
-                    <td style={{ fontWeight: 600 }}>{"$" + Number(o.totalAmount ?? 0).toFixed(2)}</td>
+                    <td style={{ fontWeight: 600 }}>{formatMoney(o.total ?? o.totalAmount ?? 0, o.currency ?? "usd")}</td>
                     <td><span className={"admin-badge " + (STATUS_CLASS[o.status] ?? "")}>{o.status}</span></td>
                     <td style={{ fontSize: "0.82rem", color: "var(--admin-text-muted)" }}>{new Date(o.createdAt).toLocaleDateString()}</td>
                     <td>

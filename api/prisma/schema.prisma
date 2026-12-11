@@ -35,7 +35,8 @@ model Product {
   categoryId  String
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
-  price       Decimal     @db.Decimal(10, 2)
+  currency    String      @default("vnd")
+  price       Decimal     @db.Decimal(14, 2)
   cartItems   CartItem[]
   orderItems  OrderItem[]
   category    Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
@@ -80,7 +81,7 @@ model CartItem {
 model OrderItem {
   id        String   @id @default(uuid())
   quantity  Int
-  price     Decimal  @db.Decimal(10, 2)
+  price     Decimal  @db.Decimal(14, 2)
   productId String
   orderId   String?
   createdAt DateTime @default(now())
@@ -97,8 +98,9 @@ model Order {
   id              String      @id @default(uuid())
   userId          String
   orderNumber     String      @unique @default(cuid())
+  currency        String      @default("vnd")
   status          OrderStatus
-  totalAmount     Decimal     @db.Decimal(10, 2)
+  totalAmount     Decimal     @db.Decimal(14, 2)
   cartId          String?
   shippingAddress String?
   createdAt       DateTime    @default(now())
@@ -131,9 +133,9 @@ model Cart {
 model Payment {
   id            String        @id @default(uuid())
   userId        String
-  amount        Decimal       @db.Decimal(10, 2)
+  amount        Decimal       @db.Decimal(14, 2)
   status        PaymentStatus @default(PENDING)
-  currency      String        @default("usd")
+  currency      String        @default("vnd")
   paymentMethod String?
   transactionId String?
   orderId       String        @unique

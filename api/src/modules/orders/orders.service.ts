@@ -62,6 +62,11 @@ export class OrdersService {
         if (!product || !product.isActive) {
           throw new NotFoundException('Product is unavailable');
         }
+        if (product.currency !== 'vnd') {
+          throw new BadRequestException(
+            'Product price has not been converted to VND',
+          );
+        }
         const reserved = await tx.product.updateMany({
           where: { id: productId, isActive: true, stock: { gte: quantity } },
           data: { stock: { decrement: quantity } },
@@ -330,6 +335,7 @@ export class OrdersService {
       userId: order.userId,
       status: order.status,
       total: Number(order.totalAmount),
+      currency: order.currency,
       shippingAddress: order.shippingAddress ?? '',
       items: order.orderItems.map((item) => ({
         id: item.id,

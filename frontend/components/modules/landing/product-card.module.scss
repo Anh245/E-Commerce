@@ -124,12 +124,6 @@
       font-size: var(--text-body);
       color: var(--color-ink-black);
       letter-spacing: var(--tracking-body);
-
-      &::before {
-        content: "$";
-        font-size: 0.78em;
-        vertical-align: super;
-      }
     }
 
     .stock {

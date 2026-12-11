@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import AdminHeader from "@/components/modules/admin/AdminHeader";
 import { PaymentService } from "@/services/api/payment.service";
 import { useEffect, useState } from "react";
@@ -40,7 +41,7 @@ export default function AdminPaymentsPage() {
                     <td><code style={{ fontSize: "0.78rem" }}>#{p.id?.slice(0, 8)}</code></td>
                     <td><code style={{ fontSize: "0.78rem" }}>#{p.orderId?.slice(0, 8)}</code></td>
                     <td style={{ fontSize: "0.85rem" }}>{p.method ?? "—"}</td>
-                    <td style={{ fontWeight: 600 }}>${Number(p.amount ?? 0).toFixed(2)}</td>
+                    <td style={{ fontWeight: 600 }}>{formatMoney(p.amount ?? 0, p.currency ?? "usd")}</td>
                     <td><span className={`admin-badge ${STATUS_CLASS[p.status] ?? ""}`}>{p.status}</span></td>
                     <td style={{ fontSize: "0.82rem", color: "var(--admin-text-muted)" }}>{new Date(p.createdAt).toLocaleDateString()}</td>
                   </tr>

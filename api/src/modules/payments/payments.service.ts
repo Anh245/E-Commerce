@@ -34,6 +34,7 @@ export class PaymentsService {
         data: {
           paid: true,
           amount: Number(completed.amount),
+          currency: completed.currency,
           paymentId: completed.id,
         },
         message: 'Order already paid',
@@ -42,8 +43,15 @@ export class PaymentsService {
     if (order.status !== 'PENDING')
       throw new BadRequestException('Order is not awaiting payment');
     const amount = new Prisma.Decimal(order.totalAmount);
-    const cents = amount.mul(100).toNumber();
-    if (!Number.isSafeInteger(cents) || cents < 50) {
+    const currency = order.currency;
+    if (currency !== 'usd' && currency !== 'vnd') {
+      throw new BadRequestException('Unsupported order currency');
+    }
+    const stripeAmount = this.toStripeAmount(amount, currency);
+    if (!Number.isSafeInteger(stripeAmount) || stripeAmount < 1) {
+      throw new BadRequestException('Invalid order total');
+    }
+    if (currency === 'usd' && stripeAmount < 50) {
       throw new BadRequestException('USD order total must be at least 0.50');
     }
     // One local payment per order; client amount is deliberately ignored.
@@ -61,7 +69,7 @@ export class PaymentsService {
           orderId: order.id,
           userId,
           amount,
-          currency: 'usd',
+          currency,
           paymentMethod: 'STRIPE',
         },
       });
@@ -70,7 +78,7 @@ export class PaymentsService {
       throw new BadRequestException('Order already paid');
     if (
       !new Prisma.Decimal(payment.amount).equals(amount) ||
-      payment.currency !== 'usd'
+      payment.currency !== currency
     ) {
       throw new BadRequestException('Payment does not match order');
     }
@@ -87,8 +95,8 @@ export class PaymentsService {
       ? await this.stripe.paymentIntents.retrieve(payment.transactionId)
       : await this.stripe.paymentIntents.create(
           {
-            amount: cents,
-            currency: 'usd',
+            amount: stripeAmount,
+            currency,
             payment_method_types: ['card'],
             metadata: { orderId: order.id, userId, paymentId: payment.id },
           },
@@ -102,7 +110,12 @@ export class PaymentsService {
       await this.settlePayment(intent, userId);
       return {
         success: true,
-        data: { paid: true, amount: amount.toNumber(), paymentId: payment.id },
+        data: {
+          paid: true,
+          amount: amount.toNumber(),
+          currency,
+          paymentId: payment.id,
+        },
         message: 'Order already paid',
       };
     }
@@ -117,6 +130,7 @@ export class PaymentsService {
         clientSecret: intent.client_secret,
         paymentId: payment.id,
         amount: amount.toNumber(),
+        currency,
       },
       message: 'Payment intent ready',
     };
@@ -165,6 +179,10 @@ export class PaymentsService {
     return { received: true };
   }
 
+  private toStripeAmount(amount: Prisma.Decimal, currency: string): number {
+    return (currency === 'vnd' ? amount : amount.mul(100)).toNumber();
+  }
+
   private async settlePayment(intent: Stripe.PaymentIntent, userId: string) {
     if (intent.status !== 'succeeded')
       throw new BadRequestException('Payment not successful');
@@ -178,7 +196,10 @@ export class PaymentsService {
       (payment.transactionId && payment.transactionId !== intent.id) ||
       intent.currency !== payment.currency ||
       intent.amount !==
-        new Prisma.Decimal(payment.amount).mul(100).toNumber() ||
+        this.toStripeAmount(
+          new Prisma.Decimal(payment.amount),
+          payment.currency,
+        ) ||
       intent.amount_received !== intent.amount
     ) {
       throw new BadRequestException(
@@ -195,7 +216,10 @@ export class PaymentsService {
         const order = await tx.order.findUniqueOrThrow({
           where: { id: payment.orderId },
         });
-        if (!new Prisma.Decimal(order.totalAmount).equals(payment.amount)) {
+        if (
+          order.currency !== payment.currency ||
+          !new Prisma.Decimal(order.totalAmount).equals(payment.amount)
+        ) {
           throw new BadRequestException(
             'Order total changed; payment requires reconciliation',
           );

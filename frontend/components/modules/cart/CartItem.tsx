@@ -1,4 +1,6 @@
 "use client";
+import { formatMoney } from "@/utils/money";
+import { isLazadaProductImage } from "@/utils/product-image";
 
 import React from "react";
 import Link from "next/link";
@@ -41,6 +43,7 @@ const CartItem = ({ item }: { item: CartItemType }) => {
       {/* Product Image */}
       <Link className={styles.imageWrapper} href={`/${product.id}`}>
         <Image
+          unoptimized={isLazadaProductImage(product.imageUrl)}
           src={
             product.imageUrl?.trim() ||
             "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80"
@@ -60,7 +63,7 @@ const CartItem = ({ item }: { item: CartItemType }) => {
             {product.name}
           </Link>
           <div className={styles.priceRow}>
-            <span className={styles.unitPrice}>${Number(product.price).toFixed(2)}</span>
+            <span className={styles.unitPrice}>{formatMoney(product.price)}</span>
             {product.stock <= 5 && (
               <span className={styles.lowStockBadge}>
                 Only {product.stock} left
@@ -95,7 +98,7 @@ const CartItem = ({ item }: { item: CartItemType }) => {
 
           <div className={styles.totalBlock}>
             <span className={styles.totalLabel}>Total:</span>
-            <span className={styles.itemTotal}>${itemTotal.toFixed(2)}</span>
+            <span className={styles.itemTotal}>{formatMoney(itemTotal)}</span>
           </div>
 
           <button

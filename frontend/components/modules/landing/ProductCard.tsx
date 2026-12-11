@@ -1,4 +1,6 @@
 "use client";
+import { formatMoney } from "@/utils/money";
+import { isLazadaProductImage } from "@/utils/product-image";
 import { Product } from "@/types/product.types";
 import Link from "next/link";
 import React from "react";
@@ -24,6 +26,7 @@ const ProductCard = ({ product }: { product: Product }) => {
       {/* Image */}
       <div className={styles.imageWrapper}>
         <Image
+          unoptimized={isLazadaProductImage(product.imageUrl)}
           src={
             product.imageUrl?.trim() ||
             "https://images.unsplash.com/photo-1677668802628-63089ed265e8?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
@@ -50,7 +53,7 @@ const ProductCard = ({ product }: { product: Product }) => {
         <h3 className={styles.name}>{product.name}</h3>
         <p className={styles.description}>{product.description}</p>
         <div className={styles.footer}>
-          <span className={styles.prices}>{product.price.toFixed(2)}</span>
+          <span className={styles.prices}>{formatMoney(product.price)}</span>
           <span
             className={`${styles.stock} ${!isInStock ? styles.outOfStock : ""}`}
           >

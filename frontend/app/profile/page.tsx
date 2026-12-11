@@ -1,4 +1,5 @@
 "use client";
+import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import Header from "@/components/modules/landing/Header";
 import Footer from "@/components/modules/landing/Footer";
@@ -161,7 +162,7 @@ export default function ProfilePage() {
                         <p className={styles.orderDate}>{new Date(o.createdAt).toLocaleDateString()}</p>
                       </div>
                       <span className={`admin-badge ${STATUS_CLASS[o.status] ?? ""}`}>{o.status}</span>
-                      <span className={styles.orderAmount}>${Number(o.totalAmount ?? 0).toFixed(2)}</span>
+                      <span className={styles.orderAmount}>{formatMoney(o.total ?? o.totalAmount ?? 0, o.currency ?? "usd")}</span>
                     </div>
                   ))}
                 </div>
@@ -184,7 +185,7 @@ export default function ProfilePage() {
                         <p className={styles.orderDate}>{new Date(p.createdAt).toLocaleDateString()}</p>
                       </div>
                       <span className={`admin-badge ${p.status === "COMPLETED" ? "badge-delivered" : "badge-pending"}`}>{p.status}</span>
-                      <span className={styles.orderAmount}>${Number(p.amount ?? 0).toFixed(2)}</span>
+                      <span className={styles.orderAmount}>{formatMoney(p.amount ?? 0, p.currency ?? "usd")}</span>
                     </div>
                   ))}
                 </div>
