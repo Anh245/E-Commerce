@@ -19,19 +19,23 @@ const ProductList = () => {
   const { categories, getCategories } = useCategory();
   const visibleCategories = showAllCategories
     ? categories
-    : categories.filter((category, index) =>
-        index < INITIAL_CATEGORY_COUNT || category.id === categoryId,
+    : categories.filter(
+        (category, index) =>
+          index < INITIAL_CATEGORY_COUNT || category.id === categoryId,
       );
 
   useEffect(() => {
     const request = new AbortController();
-    void getProducts({
-      page,
-      limit: PAGE_SIZE,
-      category: categoryId,
-      search: debouncedSearch || undefined,
-      isActive: true,
-    }, request.signal);
+    void getProducts(
+      {
+        page,
+        limit: PAGE_SIZE,
+        category: categoryId,
+        search: debouncedSearch || undefined,
+        isActive: true,
+      },
+      request.signal,
+    );
     return () => request.abort();
   }, [page, categoryId, debouncedSearch, getProducts]);
 
@@ -66,12 +70,11 @@ const ProductList = () => {
   return (
     <section className={styles.section}>
       <div className={styles.container}>
-
         {/* Section header */}
         <div className={styles.header}>
           <div className={styles.titleGroup}>
-            <h2>Our collection</h2>
-            <p>Curated products for every taste and occasion.</p>
+            <h2>Các sản phẩm của chúng tôi</h2>
+            <p>Sản phẩm được chọn lọc cho mọi sở thích và dịp đặc biệt.</p>
           </div>
         </div>
 
@@ -156,7 +159,10 @@ const ProductList = () => {
                 <span className={styles.pageInfo}>
                   {page} / {meta.totalPages}
                 </span>
-                <button onClick={handleNextPage} disabled={page >= meta.totalPages}>
+                <button
+                  onClick={handleNextPage}
+                  disabled={page >= meta.totalPages}
+                >
                   Next →
                 </button>
               </div>
@@ -169,14 +175,13 @@ const ProductList = () => {
           <div className={styles.bandInner}>
             <h3>Quality products, curated for you</h3>
             <p>
-              Shop from over 100,000 brands. Every product is vetted for quality
-              and craftsmanship — because you deserve the finest.
+              Cửa hàng với hơn 10.000 sản phẩm chất lượng, được chọn lọc để phục
+              vụ nhu cầu của bạn.
             </p>
           </div>
         </div>
-
       </div>
-    </section >
+    </section>
   );
 };
 

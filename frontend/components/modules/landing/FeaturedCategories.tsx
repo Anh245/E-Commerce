@@ -6,11 +6,16 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import styles from "./featured-categories.module.scss";
 
 const DEFAULT_CATEGORY_IMAGES: Record<string, string> = {
-  Fashion: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&auto=format&fit=crop&q=80",
-  Electronics: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
-  "Home Decor": "https://images.unsplash.com/photo-1616486338812-3dADAe4b4ace?w=600&auto=format&fit=crop&q=80",
-  Beauty: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&auto=format&fit=crop&q=80",
-  Jewelry: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&auto=format&fit=crop&q=80",
+  Fashion:
+    "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&auto=format&fit=crop&q=80",
+  Electronics:
+    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
+  "Home Decor":
+    "https://images.unsplash.com/photo-1616486338812-3dADAe4b4ace?w=600&auto=format&fit=crop&q=80",
+  Beauty:
+    "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&auto=format&fit=crop&q=80",
+  Jewelry:
+    "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&auto=format&fit=crop&q=80",
 };
 
 export default function FeaturedCategories() {
@@ -28,13 +33,13 @@ export default function FeaturedCategories() {
             <div className={styles.badge}>
               <Sparkles size={14} /> Curated Collections
             </div>
-            <h2 className={styles.title}>Shop by Category</h2>
+            <h2 className={styles.title}>Mua sắm theo danh mục</h2>
             <p className={styles.subtitle}>
-              Explore our hand-selected categories designed for modern living.
+              Khám phá các danh mục được chọn lọc dành cho lối sống hiện đại.
             </p>
           </div>
           <Link href="/products" className={styles.viewAll}>
-            Browse all categories <ArrowRight size={16} />
+            Duyệt tất cả danh mục <ArrowRight size={16} />
           </Link>
         </div>
 
@@ -44,7 +49,7 @@ export default function FeaturedCategories() {
               <div key={i} className={styles.skeletonCard} />
             ))
           ) : categories.length === 0 ? (
-            <div className={styles.empty}>No categories available.</div>
+            <div className={styles.empty}>Không có danh mục nào khả dụng.</div>
           ) : (
             categories.slice(0, 6).map((cat) => {
               const bgImg =
@@ -67,10 +72,11 @@ export default function FeaturedCategories() {
                     <span className={styles.tag}>Collection</span>
                     <h3 className={styles.catName}>{cat.name}</h3>
                     <p className={styles.description}>
-                      {cat.description || "Discover the trending items in this category"}
+                      {cat.description ||
+                        "Khám phá các mặt hàng thịnh hành trong danh mục này"}
                     </p>
                     <span className={styles.exploreLink}>
-                      Explore <ArrowRight size={14} />
+                      Khám phá <ArrowRight size={14} />
                     </span>
                   </div>
                 </Link>

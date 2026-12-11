@@ -42,7 +42,11 @@ export function StripePaymentProvicder({
     clientSecret,
     appearance,
   };
-  return <Elements stripe={stripePromise} options={options}>{children}</Elements>;
+  return (
+    <Elements stripe={stripePromise} options={options}>
+      {children}
+    </Elements>
+  );
 }
 
 export function StripePaymentForm({
@@ -84,7 +88,9 @@ export function StripePaymentForm({
       } else if (paymentIntent?.status === "succeeded") {
         await onSuccess(paymentIntent.id);
       } else {
-        onError("Thanh toán đang chờ xử lý. Vui lòng kiểm tra đơn hàng trước khi thử lại.");
+        onError(
+          "Thanh toán đang chờ xử lý. Vui lòng kiểm tra đơn hàng trước khi thử lại.",
+        );
       }
     } catch {
       setErrorMessage("An unexpected error");

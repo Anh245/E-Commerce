@@ -58,12 +58,16 @@ const CartItem = ({ item }: { item: CartItemType }) => {
       {/* Item Details */}
       <div className={styles.details}>
         <div className={styles.info}>
-          <span className={styles.category}>{product.category || "General"}</span>
+          <span className={styles.category}>
+            {product.category || "General"}
+          </span>
           <Link className={styles.name} href={`/${product.id}`}>
             {product.name}
           </Link>
           <div className={styles.priceRow}>
-            <span className={styles.unitPrice}>{formatMoney(product.price)}</span>
+            <span className={styles.unitPrice}>
+              {formatMoney(product.price)}
+            </span>
             {product.stock <= 5 && (
               <span className={styles.lowStockBadge}>
                 Only {product.stock} left

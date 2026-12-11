@@ -119,7 +119,9 @@ export default function CatalogClient() {
           <p className={styles.eyebrow}>Storefront collection</p>
           <h1>Find your next favorite</h1>
           <p className={styles.intro}>
-            Browse the collection or narrow it down by name and category.
+            Tìm kiếm sản phẩm yêu thích của bạn trong bộ sưu tập của chúng tôi.
+            Sử dụng các bộ lọc và thanh tìm kiếm để thu hẹp lựa chọn của bạn và
+            khám phá những sản phẩm phù hợp với nhu cầu của bạn.
           </p>
         </header>
 

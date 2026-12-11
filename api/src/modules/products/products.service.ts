@@ -46,6 +46,7 @@ export class ProductsService {
   //FindById
   async findOne(userId: string): Promise<ProductResponseDto> {
     const selectedProduct = await this.prismaService.product.findUnique({
+      omit: { currency: true },
       where: {
         id: userId,
       },
@@ -168,7 +169,7 @@ export class ProductsService {
   }
 
   private formatProduct(
-    product: Product & { category: Category },
+    product: Omit<Product, 'currency'> & { category: Category },
   ): ProductResponseDto {
     return {
       ...product,
@@ -213,7 +214,7 @@ export class ProductsService {
       skip: (page - 1) * limit,
       take: limit,
       orderBy: { createdAt: 'desc' },
-
+      omit: { currency: true },
       include: {
         category: true,
       },

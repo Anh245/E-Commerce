@@ -31,7 +31,7 @@ const CartClient = () => {
   };
 
   const handleClearCart = async () => {
-    if (window.confirm("Are you sure you want to clear your entire cart?")) {
+    if (window.confirm("Bạn có chắc chắn muốn xóa toàn bộ giỏ hàng?")) {
       await clearAllCart();
     }
   };
@@ -44,10 +44,12 @@ const CartClient = () => {
             <div className={styles.emptyIconCircle}>
               <ShoppingCart size={42} strokeWidth={1.5} />
             </div>
-            <h2>Your cart is empty</h2>
-            <p>Looks like you haven't added anything to your cart yet.</p>
+            <h2>Giỏ hàng của bạn trống</h2>
+            <p>
+              Có vẻ như bạn chưa thêm bất kỳ sản phẩm nào vào giỏ hàng của mình.
+            </p>
             <Link href="/products" className={styles.continueButton}>
-              <ArrowLeft size={16} /> Start Shopping
+              <ArrowLeft size={16} /> Bắt đầu mua sắm
             </Link>
           </div>
         </div>
@@ -63,7 +65,11 @@ const CartClient = () => {
           <Link href="/products" className={styles.backLink}>
             <ArrowLeft size={15} /> Continue shopping
           </Link>
-          <button onClick={handleClearCart} className={styles.clearButton} type="button">
+          <button
+            onClick={handleClearCart}
+            className={styles.clearButton}
+            type="button"
+          >
             <Trash2 size={14} /> Clear all
           </button>
         </div>
@@ -110,11 +116,16 @@ const CartClient = () => {
                   <span>Total</span>
                   <small>VAT included</small>
                 </div>
-                <span className={styles.finalPrice}>{formatMoney(totalPrice)}</span>
+                <span className={styles.finalPrice}>
+                  {formatMoney(totalPrice)}
+                </span>
               </div>
 
               {/* Checkout Button */}
-              <button className={styles.checkoutButton} onClick={handleCheckout}>
+              <button
+                className={styles.checkoutButton}
+                onClick={handleCheckout}
+              >
                 Proceed to Checkout <ArrowRight size={17} />
               </button>
 

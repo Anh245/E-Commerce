@@ -74,7 +74,11 @@ const Header = () => {
 
           {/* Right actions */}
           <div className={styles.actions}>
-            <Link href="/wishlist" className={styles.cartButton} title="Wishlist">
+            <Link
+              href="/wishlist"
+              className={styles.cartButton}
+              title="Wishlist"
+            >
               <Heart size={18} strokeWidth={1.5} />
               {totalWishlistItems > 0 && (
                 <span className={styles.badge}>{totalWishlistItems}</span>
