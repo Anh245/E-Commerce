@@ -76,6 +76,10 @@
     display: none;
   }
 
+  &.expanded {
+    flex-wrap: wrap;
+  }
+
   .pill {
     display: inline-flex;
     align-items: center;

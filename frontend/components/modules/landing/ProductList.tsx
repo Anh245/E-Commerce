@@ -1,48 +1,59 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./product-list.module.scss";
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "./ProductCard";
 import { Search } from "lucide-react";
 import { useCategory } from "@/hooks/useCategory";
 
-const FILTERS = ["All", "New arrivals", "Featured", "Fashion", "Home decor", "Beauty", "Jewelry"];
+const INITIAL_CATEGORY_COUNT = 4;
+const PAGE_SIZE = 12;
 
 const ProductList = () => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [categoryId, setCategoryId] = useState<string>();
+  const [showAllCategories, setShowAllCategories] = useState(false);
   const { isLoading, products, getProducts, error, meta } = useProducts();
   const { categories, getCategories } = useCategory();
-  const limit = 12;
+  const visibleCategories = showAllCategories
+    ? categories
+    : categories.filter((category, index) =>
+        index < INITIAL_CATEGORY_COUNT || category.id === categoryId,
+      );
 
   useEffect(() => {
-    getProducts({ page, limit, search: debouncedSearch });
-  }, [page, debouncedSearch, getProducts]);
+    const request = new AbortController();
+    void getProducts({
+      page,
+      limit: PAGE_SIZE,
+      category: categoryId,
+      search: debouncedSearch || undefined,
+      isActive: true,
+    }, request.signal);
+    return () => request.abort();
+  }, [page, categoryId, debouncedSearch, getProducts]);
 
   useEffect(() => {
-    getCategories();
-  }, [])
+    void getCategories();
+  }, [getCategories]);
 
-  //Reset page về 1 khi đổi filter
-  const handleFilterClick = useCallback((filter: string) => {
-    setActiveFilter(filter);
-    setPage(1);
-
-  }, [])
-
-  const handleSearchChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value = e.target.value;
-      setSearch(value);
+  useEffect(() => {
+    const query = search.trim();
+    if (query === debouncedSearch) return;
+    const timer = setTimeout(() => {
+      setDebouncedSearch(query);
       setPage(1);
-      setTimeout(() => {
-        setDebouncedSearch(value);
-      }, 500);
-    },
-    [],
-  );
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [search, debouncedSearch]);
+
+  const handleFilterClick = (id?: string) => {
+    setCategoryId(id);
+    setDebouncedSearch(search.trim());
+    setPage(1);
+  };
 
   const handlePrevPage = () => {
     if (page > 1) setPage(page - 1);
@@ -65,38 +76,51 @@ const ProductList = () => {
         </div>
 
         {/* Category filter pills */}
-        <div className={styles.filterRow}>
-          {categories.map((category, index) => (
+        <div
+          className={`${styles.filterRow} ${showAllCategories ? styles.expanded : ""}`}
+          role="group"
+          aria-label="Filter products by category"
+        >
+          <button
+            type="button"
+            className={`${styles.pill} ${categoryId === undefined ? styles.pillActive : ""}`}
+            aria-pressed={categoryId === undefined}
+            onClick={() => handleFilterClick()}
+          >
+            All
+          </button>
+          {visibleCategories.map((category) => (
             <button
-              key={index}
-              className={`${styles.pill} ${activeFilter === category.name ? styles.pillActive : ""}`}
-              onClick={() => setActiveFilter(category.name)}
+              key={category.id}
+              type="button"
+              className={`${styles.pill} ${categoryId === category.id ? styles.pillActive : ""}`}
+              aria-pressed={categoryId === category.id}
+              onClick={() => handleFilterClick(category.id)}
             >
               {category.name}
             </button>
           ))}
-          {
-            categories.length >= 4 && (
-              <button
-
-                className={styles.pill}
-
-              >
-                More
-              </button>
-            )
-          }
-
+          {categories.length > INITIAL_CATEGORY_COUNT && (
+            <button
+              type="button"
+              className={styles.pill}
+              aria-expanded={showAllCategories}
+              onClick={() => setShowAllCategories((expanded) => !expanded)}
+            >
+              {showAllCategories ? "Less" : "More"}
+            </button>
+          )}
         </div>
 
         {/* Search bar */}
         <div className={styles.searchBar}>
           <Search size={15} className={styles.searchIcon} strokeWidth={1.5} />
           <input
-            type="text"
+            type="search"
+            aria-label="Search the collection"
             placeholder="Search products…"
             value={search}
-            onChange={handleSearchChange}
+            onChange={(event) => setSearch(event.target.value)}
           />
         </div>
 

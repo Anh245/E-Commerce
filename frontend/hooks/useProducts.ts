@@ -19,20 +19,21 @@ export function useProducts() {
   const [product, setProduct] = useState<Product | null>(null);
 
   const getProducts = useCallback(
-    async (params?: ProductQueryParams): Promise<ProductsResponse | null> => {
+    async (params?: ProductQueryParams, signal?: AbortSignal): Promise<ProductsResponse | null> => {
       setIsLoading(true);
       setError(null);
 
       try {
-        const response = await ProductService.getProducts(params);
+        const response = await ProductService.getProducts(params, signal);
+        if (signal?.aborted) return null;
         setProducts(response.data);
         setMeta(response.meta);
         return response;
       } catch {
-        setError("Unable to load products. Please try again.");
+        if (!signal?.aborted) setError("Unable to load products. Please try again.");
         return null;
       } finally {
-        setIsLoading(false);
+        if (!signal?.aborted) setIsLoading(false);
       }
     },
     [],

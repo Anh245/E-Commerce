@@ -19,9 +19,11 @@ export class ProductService {
 
   static async getProducts(
     params?: ProductQueryParams,
+    signal?: AbortSignal,
   ): Promise<ProductsResponse> {
     const response = await apiClient.get<ProductsResponse>(this.ENDPOINT, {
       params,
+      signal,
     });
 
     return response.data;

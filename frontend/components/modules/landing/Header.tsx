@@ -47,7 +47,7 @@ const Header = () => {
   };
 
   return (
-    <header>
+    <header className={styles.sticky}>
       {/* Main bar: logo + search + actions */}
       <div className={styles.header}>
         <div className={styles.mainBar}>

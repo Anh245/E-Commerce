@@ -4,11 +4,14 @@
    logo + search + actions + category nav
    ============================================ */
 
-.header {
-  width: 100%;
+.sticky {
   position: sticky;
   top: 0;
   z-index: 200;
+}
+
+.header {
+  width: 100%;
   background: var(--color-pure-white);
   border-bottom: 1px solid var(--color-ash);
   /* no shadows — flat, border-only per Design.md */
