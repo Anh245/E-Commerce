@@ -40,7 +40,7 @@ const ProductCard = ({ product }: { product: Product }) => {
         <button
           className={`${styles.wishlistBtn} ${isLiked ? styles.activeWishlist : ""}`}
           onClick={handleWishlistClick}
-          title={isLiked ? "Remove from wishlist" : "Add to wishlist"}
+          title={isLiked ? "Bỏ khỏi danh sách yêu thích" : "Thêm vào danh sách yêu thích"}
           type="button"
         >
           <Heart size={16} fill={isLiked ? "#ef4444" : "none"} stroke={isLiked ? "#ef4444" : "#475569"} />
@@ -57,7 +57,7 @@ const ProductCard = ({ product }: { product: Product }) => {
           <span
             className={`${styles.stock} ${!isInStock ? styles.outOfStock : ""}`}
           >
-            {isInStock ? `${product.stock} in stock` : "Out of Stock"}
+            {isInStock ? `${product.stock} sản phẩm trong kho` : "Hết hàng"}
           </span>
         </div>
       </div>

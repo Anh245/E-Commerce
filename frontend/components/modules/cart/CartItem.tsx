@@ -28,12 +28,12 @@ const CartItem = ({ item }: { item: CartItemType }) => {
     if (quantity < product.stock) {
       await incrementProductQuantity(product.id);
     } else {
-      toast.error(`Only ${product.stock} items available in stock`);
+      toast.error(`Chỉ còn ${product.stock} sản phẩm trong kho`);
     }
   };
 
   const handleRemove = async () => {
-    if (window.confirm(`Remove "${product.name}" from your cart?`)) {
+    if (window.confirm(`Xóa "${product.name}" khỏi giỏ hàng?`)) {
       await removeProductFromCart(product.id);
     }
   };
@@ -59,7 +59,7 @@ const CartItem = ({ item }: { item: CartItemType }) => {
       <div className={styles.details}>
         <div className={styles.info}>
           <span className={styles.category}>
-            {product.category || "General"}
+            {product.category || "Danh mục chung"}
           </span>
           <Link className={styles.name} href={`/${product.id}`}>
             {product.name}
@@ -70,7 +70,7 @@ const CartItem = ({ item }: { item: CartItemType }) => {
             </span>
             {product.stock <= 5 && (
               <span className={styles.lowStockBadge}>
-                Only {product.stock} left
+                Chỉ còn {product.stock} sản phẩm
               </span>
             )}
           </div>
@@ -83,7 +83,7 @@ const CartItem = ({ item }: { item: CartItemType }) => {
               className={styles.quantityButton}
               onClick={handleDecrement}
               disabled={quantity <= 1}
-              aria-label="Decrease quantity"
+              aria-label="Giảm số lượng"
               type="button"
             >
               <Minus size={14} />
@@ -93,7 +93,7 @@ const CartItem = ({ item }: { item: CartItemType }) => {
               className={styles.quantityButton}
               onClick={handleIncrement}
               disabled={quantity >= product.stock}
-              aria-label="Increase quantity"
+              aria-label="Tăng số lượng"
               type="button"
             >
               <Plus size={14} />
@@ -101,15 +101,15 @@ const CartItem = ({ item }: { item: CartItemType }) => {
           </div>
 
           <div className={styles.totalBlock}>
-            <span className={styles.totalLabel}>Total:</span>
+            <span className={styles.totalLabel}>Tổng cộng:</span>
             <span className={styles.itemTotal}>{formatMoney(itemTotal)}</span>
           </div>
 
           <button
             className={styles.removeButton}
             onClick={handleRemove}
-            aria-label="Remove item"
-            title="Remove item"
+            aria-label="Xóa sản phẩm"
+            title="Xóa sản phẩm"
             type="button"
           >
             <Trash2 size={16} />

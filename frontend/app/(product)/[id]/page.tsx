@@ -23,10 +23,7 @@ export default async function Page({ params }: PageProps) {
 // Nextjs dynamic metadata
 export function generateMetadata() {
   return {
-    title: `Danh sách sản phẩm hiện có`,
-    description: `Page - Description here`,
-    icons: {
-      icon: `path to asset file`,
-    },
+    title: "Chi tiết sản phẩm | STOREFRONT",
+    description: "Xem thông tin, giá bán và tình trạng còn hàng của sản phẩm.",
   };
 }

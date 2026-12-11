@@ -19,7 +19,7 @@ const ProductDetailClient = ({ productId }: { productId: string }) => {
     return (
       <div className={styles.loading}>
         <div className={styles.container}>
-          <p>Loading product details...</p>
+          <p>Đang tải chi tiết sản phẩm...</p>
         </div>
       </div>
     );
@@ -29,8 +29,8 @@ const ProductDetailClient = ({ productId }: { productId: string }) => {
     return (
       <div className={styles.error}>
         <div className={styles.container}>
-          <h2>Product not found</h2>
-          <p>The product you are looking for does not exist. </p>
+          <h2>Không tìm thấy sản phẩm</h2>
+          <p>Sản phẩm bạn đang tìm không tồn tại. </p>
         </div>
       </div>
     );

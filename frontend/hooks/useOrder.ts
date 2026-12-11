@@ -19,12 +19,12 @@ export function useOrder() {
           setOrder(response.data);
           return response.data;
         }
-        throw new Error(response.message ?? "Failed to create order");
+        throw new Error(response.message ?? "Không thể tạo đơn hàng");
       } catch (error) {
         const errorMessage =
           error instanceof Error
             ? error.message
-            : "Failed to confirm payment intent";
+            : "Không thể xác nhận phiên thanh toán";
         setError(errorMessage);
         return null;
       } finally {

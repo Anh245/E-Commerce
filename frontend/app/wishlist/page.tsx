@@ -21,16 +21,16 @@ export default function WishlistPage() {
           <div className={styles.header}>
             <div>
               <Link href="/products" className={styles.backLink}>
-                <ArrowLeft size={16} /> Back to Shopping
+                <ArrowLeft size={16} /> Quay lại mua sắm
               </Link>
-              <h1 className={styles.title}>My Wishlist</h1>
+              <h1 className={styles.title}>Danh sách yêu thích</h1>
               <p className={styles.subtitle}>
-                {wishlistItems.length} {wishlistItems.length === 1 ? "item" : "items"} saved for later
+                {wishlistItems.length} sản phẩm đã lưu
               </p>
             </div>
             {wishlistItems.length > 0 && (
               <button onClick={clearWishlist} className={styles.clearBtn}>
-                Clear All
+                Xóa tất cả
               </button>
             )}
           </div>
@@ -40,10 +40,10 @@ export default function WishlistPage() {
               <div className={styles.iconCircle}>
                 <Heart size={36} strokeWidth={1.5} />
               </div>
-              <h2>Your wishlist is empty</h2>
-              <p>Explore our products and tap the heart icon on any item you love!</p>
+              <h2>Danh sách yêu thích đang trống</h2>
+              <p>Khám phá sản phẩm và nhấn biểu tượng trái tim để lưu món bạn thích.</p>
               <Link href="/products" className={styles.exploreBtn}>
-                Explore Products
+                Khám phá sản phẩm
               </Link>
             </div>
           ) : (
@@ -62,7 +62,7 @@ export default function WishlistPage() {
                     <button
                       onClick={() => removeFromWishlist(product.id)}
                       className={styles.removeBtn}
-                      title="Remove from wishlist"
+                      title="Bỏ khỏi danh sách yêu thích"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -78,7 +78,7 @@ export default function WishlistPage() {
                       }}
                       className={styles.addCartBtn}
                     >
-                      <ShoppingBag size={16} /> Add to Cart
+                      <ShoppingBag size={16} /> Thêm vào giỏ hàng
                     </button>
                   </div>
                 </div>

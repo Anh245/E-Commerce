@@ -29,9 +29,8 @@ export function useCategory() {
         const response = await CategoryService.getAllCategories();
         dispatch(setCategories(response.data));
         return true;
-      } catch (err: any) {
-        const message = "Lỗi khi lấy danh sách danh mục: " + (err?.message ?? err);
-        dispatch(setCategoryError(message));
+      } catch {
+        dispatch(setCategoryError("Không tải được danh mục. Vui lòng thử lại."));
         return false;
       }
     },

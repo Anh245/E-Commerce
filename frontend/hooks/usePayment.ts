@@ -26,12 +26,12 @@ export function usePayment() {
           return true;
         }
 
-        throw new Error(response.message || " FailedTo create payment");
+        throw new Error(response.message || " Không thể tạo giao dịch thanh toán");
       } catch (error) {
         const errorMessage =
           error instanceof Error
             ? error.message
-            : "Failed to create payment intent";
+            : "Không thể chuẩn bị thanh toán";
         setError(errorMessage);
         return false;
       } finally {
@@ -53,12 +53,12 @@ export function usePayment() {
           return true;
         }
 
-        throw new Error(response.message || "Failed to confirm payment");
+        throw new Error(response.message || "Không thể xác nhận thanh toán");
       } catch (error) {
         const errorMessage =
           error instanceof Error
             ? error.message
-            : "Failed to confirm payment intent";
+            : "Không thể xác nhận phiên thanh toán";
         setError(errorMessage);
         return false;
       } finally {

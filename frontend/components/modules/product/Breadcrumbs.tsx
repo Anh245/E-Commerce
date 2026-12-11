@@ -7,9 +7,9 @@ const Breadcrumbs = ({ productName }: { productName: string }) => {
   return (
     <div className={styles.breadrumbs}>
       <div className={styles.container}>
-        <nav className={styles.nav} aria-label="Breadrumb">
+        <nav className={styles.nav} aria-label="Điều hướng phân cấp">
           <Link className={styles.link} href="/">
-            Store
+            Cửa hàng
           </Link>
           <span className={styles.separator}>/</span>
           <span className={styles.current}> {productName}</span>

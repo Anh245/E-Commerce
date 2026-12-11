@@ -31,8 +31,8 @@ const SimilarProducts = ({
     <section className={styles.section}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <h2>Similar Product</h2>
-          <p>You might also like these products </p>
+          <h2>Sản phẩm tương tự</h2>
+          <p>Có thể bạn cũng thích </p>
         </div>
 
         {/* generate product list */}

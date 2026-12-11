@@ -11,13 +11,13 @@ import { useAuth } from "@/hooks/useAuth";
 import styles from "./AdminSidebar.module.scss";
 
 const NAV_ITEMS = [
-  { href: "/admin",            label: "Dashboard",  icon: LayoutDashboard },
-  { href: "/admin/products",   label: "Products",   icon: Package },
-  { href: "/admin/categories", label: "Categories", icon: Tag },
-  { href: "/admin/orders",     label: "Orders",     icon: ShoppingBag },
-  { href: "/admin/users",      label: "Users",      icon: Users },
-  { href: "/admin/payments",   label: "Payments",   icon: CreditCard },
-  { href: "/admin/settings",   label: "Settings",   icon: Settings },
+  { href: "/admin",            label: "Bảng điều khiển",  icon: LayoutDashboard },
+  { href: "/admin/products",   label: "Sản phẩm",   icon: Package },
+  { href: "/admin/categories", label: "Danh mục", icon: Tag },
+  { href: "/admin/orders",     label: "Đơn hàng",     icon: ShoppingBag },
+  { href: "/admin/users",      label: "Người dùng",      icon: Users },
+  { href: "/admin/payments",   label: "Thanh toán",   icon: CreditCard },
+  { href: "/admin/settings",   label: "Cài đặt",   icon: Settings },
 ];
 
 export default function AdminSidebar() {
@@ -44,7 +44,7 @@ export default function AdminSidebar() {
     <aside className={styles.sidebar + (collapsed ? " " + styles.collapsed : "")}>
       <div className={styles.logo}>
         <div className={styles.logoIcon}><Sparkles size={18} /></div>
-        {!collapsed && <span className={styles.logoText}>LUXE Admin</span>}
+        {!collapsed && <span className={styles.logoText}>Quản trị LUXE</span>}
       </div>
 
       {!collapsed && (
@@ -54,7 +54,7 @@ export default function AdminSidebar() {
           </div>
           <div className={styles.userMeta}>
             <p className={styles.userName}>{fullName}</p>
-            <p className={styles.userRole}>Super Admin</p>
+            <p className={styles.userRole}>Quản trị viên cấp cao</p>
           </div>
         </div>
       )}
@@ -75,12 +75,12 @@ export default function AdminSidebar() {
 
       <button className={styles.collapseBtn} onClick={() => setCollapsed(!collapsed)}>
         {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
-        {!collapsed && <span>Collapse</span>}
+        {!collapsed && <span>Thu gọn</span>}
       </button>
 
       <button className={styles.logout} onClick={handleLogout}>
         <LogOut size={18} strokeWidth={1.75} />
-        {!collapsed && <span>Logout</span>}
+        {!collapsed && <span>Đăng xuất</span>}
       </button>
     </aside>
   );

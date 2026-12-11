@@ -32,12 +32,12 @@ function CatalogSearchForm({
         type="search"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        placeholder="Search products"
-        aria-label="Search products"
+        placeholder="Tìm sản phẩm"
+        aria-label="Tìm sản phẩm"
       />
-      <button type="submit" aria-label="Submit product search">
+      <button type="submit" aria-label="Thực hiện tìm kiếm sản phẩm">
         <Search size={17} aria-hidden="true" />
-        <span>Search</span>
+        <span>Tìm kiếm</span>
       </button>
     </form>
   );
@@ -47,7 +47,7 @@ export function CatalogLoading() {
   return (
     <main className={styles.section} aria-busy="true" aria-live="polite">
       <div className={styles.container}>
-        <p className={styles.loadingMessage}>Loading products...</p>
+        <p className={styles.loadingMessage}>Đang tải sản phẩm...</p>
       </div>
     </main>
   );
@@ -116,8 +116,8 @@ export default function CatalogClient() {
     <main className={styles.section}>
       <div className={styles.container}>
         <header className={styles.pageHeader}>
-          <p className={styles.eyebrow}>Storefront collection</p>
-          <h1>Find your next favorite</h1>
+          <p className={styles.eyebrow}>Bộ sưu tập STOREFRONT</p>
+          <h1>Tìm món đồ bạn yêu thích</h1>
           <p className={styles.intro}>
             Tìm kiếm sản phẩm yêu thích của bạn trong bộ sưu tập của chúng tôi.
             Sử dụng các bộ lọc và thanh tìm kiếm để thu hẹp lựa chọn của bạn và
@@ -133,10 +133,10 @@ export default function CatalogClient() {
 
         <section
           className={styles.catalogControls}
-          aria-label="Catalog filters"
+          aria-label="Bộ lọc sản phẩm"
         >
           <div className={styles.filterHeading}>
-            <h2>Categories</h2>
+            <h2>Danh mục</h2>
             {hasFilters && (
               <button
                 type="button"
@@ -144,7 +144,7 @@ export default function CatalogClient() {
                 onClick={clearFilters}
               >
                 <RotateCcw size={14} aria-hidden="true" />
-                Clear filters
+                Xóa bộ lọc
               </button>
             )}
           </div>
@@ -156,7 +156,7 @@ export default function CatalogClient() {
               aria-pressed={!categoryId}
               onClick={() => handleCategoryChange("")}
             >
-              All products
+              Tất cả sản phẩm
             </button>
             {categories.map((category) => (
               <button
@@ -175,20 +175,20 @@ export default function CatalogClient() {
         <div className={styles.resultsBar}>
           <p aria-live="polite">
             {isLoading
-              ? "Updating products..."
-              : `${meta.total} ${meta.total === 1 ? "product" : "products"}`}
-            {searchQuery ? ` for "${searchQuery}"` : ""}
+              ? "Đang cập nhật sản phẩm..."
+              : `${meta.total} sản phẩm`}
+            {searchQuery ? ` cho “${searchQuery}”` : ""}
           </p>
           {categoryId && (
             <span className={styles.activeCategory}>
               {categories.find((category) => category.id === categoryId)
-                ?.name ?? "Selected category"}
+                ?.name ?? "Danh mục đã chọn"}
             </span>
           )}
         </div>
 
         {isLoading ? (
-          <div className={styles.productGrid} aria-label="Loading products">
+          <div className={styles.productGrid} aria-label="Đang tải sản phẩm">
             {Array.from({ length: 8 }, (_, index) => (
               <div className={styles.skeleton} key={index} />
             ))}
@@ -208,16 +208,16 @@ export default function CatalogClient() {
                 })
               }
             >
-              Try again
+              Thử lại
             </button>
           </div>
         ) : products.length === 0 ? (
           <div className={styles.messageState}>
-            <h2>No products found</h2>
-            <p>Try another search or clear the selected filters.</p>
+            <h2>Không tìm thấy sản phẩm</h2>
+            <p>Thử từ khóa khác hoặc xóa bộ lọc đã chọn.</p>
             {hasFilters && (
               <button type="button" onClick={clearFilters}>
-                Clear filters
+                Xóa bộ lọc
               </button>
             )}
           </div>
@@ -230,24 +230,24 @@ export default function CatalogClient() {
             </div>
 
             {meta.totalPages > 1 && (
-              <nav className={styles.pagination} aria-label="Product pages">
+              <nav className={styles.pagination} aria-label="Trang danh sách sản phẩm">
                 <button
                   type="button"
                   onClick={() => updateQuery({ page: String(currentPage - 1) })}
                   disabled={currentPage <= 1}
                 >
                   <ArrowLeft size={16} aria-hidden="true" />
-                  Previous
+                  Trước
                 </button>
                 <span aria-current="page">
-                  Page {currentPage} of {meta.totalPages}
+                  Trang {currentPage} / {meta.totalPages}
                 </span>
                 <button
                   type="button"
                   onClick={() => updateQuery({ page: String(currentPage + 1) })}
                   disabled={currentPage >= meta.totalPages}
                 >
-                  Next
+                  Tiếp
                   <ArrowRight size={16} aria-hidden="true" />
                 </button>
               </nav>

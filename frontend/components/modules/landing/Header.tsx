@@ -65,8 +65,8 @@ const Header = () => {
             <Search size={15} className={styles.searchIcon} strokeWidth={1.5} />
             <input
               type="text"
-              placeholder="Search products…"
-              aria-label="Search products"
+              placeholder="Tìm sản phẩm…"
+              aria-label="Tìm sản phẩm"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
@@ -77,7 +77,7 @@ const Header = () => {
             <Link
               href="/wishlist"
               className={styles.cartButton}
-              title="Wishlist"
+              title="Danh sách yêu thích"
             >
               <Heart size={18} strokeWidth={1.5} />
               {totalWishlistItems > 0 && (
@@ -85,7 +85,7 @@ const Header = () => {
               )}
             </Link>
 
-            <Link href="/cart" className={styles.cartButton} title="Cart">
+            <Link href="/cart" className={styles.cartButton} title="Giỏ hàng">
               <ShoppingCart size={18} strokeWidth={1.5} />
               {totalItems > 0 && (
                 <span className={styles.badge}>{totalItems}</span>
@@ -97,7 +97,7 @@ const Header = () => {
                 <button
                   className={styles.dashboardButton}
                   onClick={handleDashboardClick}
-                  title="Dashboard"
+                  title="Bảng điều khiển"
                 >
                   <LayoutDashboard size={18} strokeWidth={1.5} />
                 </button>
@@ -106,7 +106,7 @@ const Header = () => {
                   className={styles.ctaButton}
                   disabled={isLoading}
                 >
-                  {isLoading ? "Logging out…" : "Logout"}
+                  {isLoading ? "Đang đăng xuất…" : "Đăng xuất"}
                 </button>
               </>
             ) : (
@@ -116,14 +116,14 @@ const Header = () => {
                   className={styles.ghostButton}
                   disabled={isLoading}
                 >
-                  Sign in
+                  Đăng nhập
                 </button>
                 <button
                   onClick={handleLoginClick}
                   className={styles.ctaButton}
                   disabled={isLoading}
                 >
-                  {isLoading ? "Loading…" : "Sign up to buy"}
+                  {isLoading ? "Đang tải…" : "Đăng ký mua sắm"}
                 </button>
               </>
             )}
@@ -135,7 +135,7 @@ const Header = () => {
       <nav className={styles.categoryNav}>
         <div className={styles.navInner}>
           <Link href="/products" className={styles.navLink}>
-            All products
+            Tất cả sản phẩm
           </Link>
           {categories.map((cat) => (
             <Link

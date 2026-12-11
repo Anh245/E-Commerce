@@ -9,7 +9,7 @@ interface AdminHeaderProps {
 }
 
 export default function AdminHeader({ title, subtitle }: AdminHeaderProps) {
-  const now = new Date().toLocaleDateString("en-US", {
+  const now = new Date().toLocaleDateString("vi-VN", {
     weekday: "long",
     year: "numeric",
     month: "long",
@@ -27,11 +27,11 @@ export default function AdminHeader({ title, subtitle }: AdminHeaderProps) {
           <Search size={15} className={styles.searchIcon} />
           <input
             type="text"
-            placeholder="Search..."
+            placeholder="Tìm kiếm..."
             className={styles.searchInput}
           />
         </div>
-        <button className={styles.notifBtn} aria-label="Notifications">
+        <button className={styles.notifBtn} aria-label="Thông báo">
           <Bell size={18} />
           <span className={styles.notifDot} />
         </button>

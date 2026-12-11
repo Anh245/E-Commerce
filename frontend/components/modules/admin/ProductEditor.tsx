@@ -51,9 +51,10 @@ export default function ProductEditor({ product, onClose, onChanged }: {
       onChanged();
       onClose();
     } catch (err) {
-      const message = isAxiosError(err) ? err.response?.data?.message : undefined;
-      setError("Không lưu được sản phẩm. " +
-        (Array.isArray(message) ? message.join(", ") : message || (err instanceof Error ? err.message : "Vui lòng thử lại.")));
+      const message = isAxiosError(err) && err.response?.status === 409
+        ? "Mã SKU này đã được sử dụng."
+        : !isAxiosError(err) && err instanceof Error ? err.message : "Vui lòng kiểm tra thông tin sản phẩm và thử lại.";
+      setError(`Không lưu được sản phẩm. ${message}`);
     } finally {
       setBusy(false);
     }

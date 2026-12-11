@@ -82,7 +82,7 @@ const ProductList = () => {
         <div
           className={`${styles.filterRow} ${showAllCategories ? styles.expanded : ""}`}
           role="group"
-          aria-label="Filter products by category"
+          aria-label="Lọc sản phẩm theo danh mục"
         >
           <button
             type="button"
@@ -90,7 +90,7 @@ const ProductList = () => {
             aria-pressed={categoryId === undefined}
             onClick={() => handleFilterClick()}
           >
-            All
+            Tất cả
           </button>
           {visibleCategories.map((category) => (
             <button
@@ -110,7 +110,7 @@ const ProductList = () => {
               aria-expanded={showAllCategories}
               onClick={() => setShowAllCategories((expanded) => !expanded)}
             >
-              {showAllCategories ? "Less" : "More"}
+              {showAllCategories ? "Thu gọn" : "Xem thêm"}
             </button>
           )}
         </div>
@@ -120,8 +120,8 @@ const ProductList = () => {
           <Search size={15} className={styles.searchIcon} strokeWidth={1.5} />
           <input
             type="search"
-            aria-label="Search the collection"
-            placeholder="Search products…"
+            aria-label="Tìm trong bộ sưu tập"
+            placeholder="Tìm sản phẩm…"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
@@ -139,8 +139,8 @@ const ProductList = () => {
         ) : products.length === 0 ? (
           <div className={styles.empty}>
             {debouncedSearch
-              ? `No products found for "${debouncedSearch}"`
-              : "No products available."}
+              ? `Không tìm thấy sản phẩm cho từ khóa “${debouncedSearch}”`
+              : "Hiện chưa có sản phẩm."}
           </div>
         ) : (
           <>
@@ -154,7 +154,7 @@ const ProductList = () => {
             {meta && meta.totalPages > 1 && (
               <div className={styles.pagination}>
                 <button onClick={handlePrevPage} disabled={page === 1}>
-                  ← Previous
+                  ← Trước
                 </button>
                 <span className={styles.pageInfo}>
                   {page} / {meta.totalPages}
@@ -163,7 +163,7 @@ const ProductList = () => {
                   onClick={handleNextPage}
                   disabled={page >= meta.totalPages}
                 >
-                  Next →
+                  Tiếp →
                 </button>
               </div>
             )}
@@ -173,7 +173,7 @@ const ProductList = () => {
         {/* Dark value-prop band */}
         <div className={styles.darkBand}>
           <div className={styles.bandInner}>
-            <h3>Quality products, curated for you</h3>
+            <h3>Sản phẩm chất lượng được chọn lọc cho bạn</h3>
             <p>
               Cửa hàng với hơn 10.000 sản phẩm chất lượng, được chọn lọc để phục
               vụ nhu cầu của bạn.

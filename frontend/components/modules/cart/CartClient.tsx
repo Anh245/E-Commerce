@@ -63,22 +63,22 @@ const CartClient = () => {
         {/* Breadcrumb / Back */}
         <div className={styles.topBar}>
           <Link href="/products" className={styles.backLink}>
-            <ArrowLeft size={15} /> Continue shopping
+            <ArrowLeft size={15} /> Tiếp tục mua sắm
           </Link>
           <button
             onClick={handleClearCart}
             className={styles.clearButton}
             type="button"
           >
-            <Trash2 size={14} /> Clear all
+            <Trash2 size={14} /> Xóa tất cả
           </button>
         </div>
 
         {/* Header */}
         <div className={styles.header}>
-          <h1>Shopping Cart</h1>
+          <h1>Giỏ hàng</h1>
           <span className={styles.countBadge}>
-            {totalItems} {totalItems === 1 ? "item" : "items"}
+            {totalItems} sản phẩm
           </span>
         </div>
 
@@ -94,18 +94,18 @@ const CartClient = () => {
           {/* Right: Order Summary Card */}
           <div className={styles.summarySidebar}>
             <div className={styles.summaryCard}>
-              <h2>Order Summary</h2>
+              <h2>Tóm tắt đơn hàng</h2>
 
               {/* Subtotal */}
               <div className={styles.summaryRow}>
-                <span>Subtotal ({totalItems} items)</span>
+                <span>Tạm tính ({totalItems} sản phẩm)</span>
                 <span>{formatMoney(totalPrice)}</span>
               </div>
 
               {/* Shipping */}
               <div className={styles.summaryRow}>
-                <span>Shipping</span>
-                <span className={styles.freeBadge}>FREE</span>
+                <span>Vận chuyển</span>
+                <span className={styles.freeBadge}>Miễn phí</span>
               </div>
 
               <hr className={styles.divider} />
@@ -113,8 +113,8 @@ const CartClient = () => {
               {/* Total */}
               <div className={styles.totalRow}>
                 <div className={styles.totalTitle}>
-                  <span>Total</span>
-                  <small>VAT included</small>
+                  <span>Tổng cộng</span>
+                  <small>Đã bao gồm thuế GTGT</small>
                 </div>
                 <span className={styles.finalPrice}>
                   {formatMoney(totalPrice)}
@@ -126,22 +126,22 @@ const CartClient = () => {
                 className={styles.checkoutButton}
                 onClick={handleCheckout}
               >
-                Proceed to Checkout <ArrowRight size={17} />
+                Tiến hành thanh toán <ArrowRight size={17} />
               </button>
 
               {/* Trust Badges */}
               <div className={styles.trustBadges}>
                 <div className={styles.trustItem}>
                   <ShieldCheck size={16} />
-                  <span>Secure 256-bit encryption</span>
+                  <span>Mã hóa bảo mật 256 bit</span>
                 </div>
                 <div className={styles.trustItem}>
                   <RotateCcw size={16} />
-                  <span>30 days easy return policy</span>
+                  <span>Đổi trả dễ dàng trong 30 ngày</span>
                 </div>
                 <div className={styles.trustItem}>
                   <Truck size={16} />
-                  <span>Fast tracked delivery</span>
+                  <span>Giao nhanh, có theo dõi</span>
                 </div>
               </div>
             </div>

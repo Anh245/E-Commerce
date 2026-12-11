@@ -16,23 +16,22 @@ export default function TrendBanner() {
           <div className={styles.inner}>
             <div className={styles.content}>
               <div className={styles.badge}>
-                <Sparkles size={14} /> Seasonal Spotlight · 2026
+                <Sparkles size={14} /> Điểm nhấn theo mùa · 2026
               </div>
               <h2 className={styles.title}>
-                Elevate Your Lifestyle with <br />
-                <em>Minimalist Elegance</em>
+                Nâng tầm phong cách sống với <br />
+                <em>Vẻ thanh lịch tối giản</em>
               </h2>
               <p className={styles.desc}>
-                Discover our handpicked curation of contemporary essentials.
-                Crafted with precision, designed for timeless appeal, and delivered with care worldwide.
+                Khám phá các sản phẩm thiết yếu với thiết kế hiện đại, được chế tác tỉ mỉ và giao tận nơi trên toàn thế giới.
               </p>
 
               <div className={styles.actionGroup}>
                 <Link href="/products" className={styles.shopBtn}>
-                  Shop Trending Now <ArrowRight size={16} />
+                  Mua sản phẩm thịnh hành <ArrowRight size={16} />
                 </Link>
                 <Link href="/products" className={styles.secondaryBtn}>
-                  <Compass size={16} /> Explore All Products
+                  <Compass size={16} /> Khám phá tất cả sản phẩm
                 </Link>
               </div>
             </div>
@@ -42,12 +41,12 @@ export default function TrendBanner() {
                 <div className={styles.imageOverlay} />
                 <img
                   src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&auto=format&fit=crop&q=80"
-                  alt="Minimalist design aesthetic"
+                  alt="Thiết kế tối giản"
                   className={styles.bannerImg}
                 />
                 <div className={styles.floatingBadge}>
-                  <strong>NEW ARRIVALS</strong>
-                  <span>Spring · 2026 Collection</span>
+                  <strong>HÀNG MỚI</strong>
+                  <span>Bộ sưu tập Xuân 2026</span>
                 </div>
               </div>
             </div>

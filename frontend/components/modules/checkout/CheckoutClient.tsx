@@ -35,8 +35,8 @@ export default function CheckoutClient() {
   }, [isAuthenticated, router]);
 
   const showError = (err: unknown) => {
-    const message = isAxiosError(err) ? err.response?.data?.message : err instanceof Error ? err.message : null;
-    setError(Array.isArray(message) ? message.join(", ") : message || "Không xử lý được thanh toán. Vui lòng thử lại.");
+    const message = !isAxiosError(err) && err instanceof Error ? err.message : null;
+    setError(message || "Không xử lý được thanh toán. Vui lòng thử lại.");
   };
 
   const complete = async () => {
@@ -72,7 +72,7 @@ export default function CheckoutClient() {
       pendingOrderId.current = id;
       setOrderId(id);
       const response = await PaymentService.createPaymentIntent({ orderId: id });
-      if (!response.success) throw new Error(response.message || "Không chuẩn bị được thanh toán.");
+      if (!response.success) throw new Error("Không chuẩn bị được thanh toán.");
       setAmount(response.data.amount);
       setCurrency(response.data.currency);
       if (response.data.paid) { await complete(); return; }
@@ -85,7 +85,7 @@ export default function CheckoutClient() {
   const confirm = async (paymentIntentId: string) => {
     try {
       const response = await PaymentService.confirmPayment({ orderId, paymentIntentId });
-      if (!response.success) throw new Error(response.message || "Chưa xác nhận được thanh toán.");
+      if (!response.success) throw new Error("Chưa xác nhận được thanh toán.");
       await complete();
     } catch (err) {
       showError(err);

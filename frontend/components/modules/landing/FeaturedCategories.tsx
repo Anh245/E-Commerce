@@ -31,7 +31,7 @@ export default function FeaturedCategories() {
         <div className={styles.header}>
           <div>
             <div className={styles.badge}>
-              <Sparkles size={14} /> Curated Collections
+              <Sparkles size={14} /> Bộ sưu tập chọn lọc
             </div>
             <h2 className={styles.title}>Mua sắm theo danh mục</h2>
             <p className={styles.subtitle}>
@@ -69,7 +69,7 @@ export default function FeaturedCategories() {
                   />
                   <div className={styles.overlay} />
                   <div className={styles.content}>
-                    <span className={styles.tag}>Collection</span>
+                    <span className={styles.tag}>Bộ sưu tập</span>
                     <h3 className={styles.catName}>{cat.name}</h3>
                     <p className={styles.description}>
                       {cat.description ||

@@ -19,10 +19,7 @@ export default function page() {
 // Nextjs dynamic metadata
 export function generateMetadata() {
   return {
-    title: `Page - Title here`,
-    description: `Page - Description here`,
-    icons: {
-      icon: `path to asset file`,
-    },
+    title: "Giỏ hàng | STOREFRONT",
+    description: "Xem và cập nhật các sản phẩm trong giỏ hàng.",
   };
 }

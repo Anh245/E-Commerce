@@ -43,10 +43,9 @@ export function useAuth() {
       );
       return response.user;
     } catch (err: unknown) {
-      const msg =
-        (isAxiosError<{ message?: string | string[] }>(err) ? err.response?.data?.message : undefined) ??
-        "Email hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.";
-      setError(Array.isArray(msg) ? msg[0] : msg);
+      setError(isAxiosError(err) && err.response?.status === 401
+        ? "Email hoặc mật khẩu không đúng. Vui lòng kiểm tra lại."
+        : "Không thể đăng nhập. Vui lòng thử lại.");
       return null;
     } finally {
       setIsLoading(false);
@@ -67,9 +66,9 @@ export function useAuth() {
       );
       return true;
     } catch (err: unknown) {
-      const msg =
-        (isAxiosError<{ message?: string | string[] }>(err) ? err.response?.data?.message : undefined) ?? "Đăng ký thất bại. Vui lòng thử lại.";
-      setError(Array.isArray(msg) ? msg[0] : msg);
+      setError(isAxiosError(err) && err.response?.status === 409
+        ? "Email này đã được sử dụng."
+        : "Đăng ký thất bại. Vui lòng kiểm tra thông tin và thử lại.");
       return false;
     } finally {
       setIsLoading(false);

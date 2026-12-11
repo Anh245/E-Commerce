@@ -1,4 +1,5 @@
 "use client";
+import { orderFilterLabel, statusLabel } from "@/utils/ui-labels";
 import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import AdminHeader from "@/components/modules/admin/AdminHeader";
@@ -40,7 +41,7 @@ export default function AdminOrdersPage() {
 
   return (
     <>
-      <AdminHeader title="Orders Management" subtitle={String(total) + " orders total"} />
+      <AdminHeader title="Quản lý đơn hàng" subtitle={String(total) + " đơn hàng"} />
       <div className="admin-content">
         <div className="admin-card" style={{ padding: 0, overflow: "hidden" }}>
           <div className={styles.tabs}>
@@ -49,7 +50,7 @@ export default function AdminOrdersPage() {
                 key={tab}
                 className={styles.tab + (activeTab === tab ? " " + styles.tabActive : "")}
                 onClick={() => { setActiveTab(tab); setPage(1); }}
-              >{tab}</button>
+              >{orderFilterLabel(tab)}</button>
             ))}
           </div>
 
@@ -57,8 +58,8 @@ export default function AdminOrdersPage() {
             <table className="admin-table">
               <thead>
                 <tr>
-                  <th>Order ID</th><th>User ID</th><th>Amount</th>
-                  <th>Status</th><th>Date</th><th>Actions</th>
+                  <th>Mã đơn hàng</th><th>Mã người dùng</th><th>Số tiền</th>
+                  <th>Trạng thái</th><th>Ngày</th><th>Thao tác</th>
                 </tr>
               </thead>
               <tbody>
@@ -67,17 +68,17 @@ export default function AdminOrdersPage() {
                     <td key={j}><div style={{ height: 16, background: "#f1f5f9", borderRadius: 4 }} /></td>
                   ))}</tr>
                 )) : orders.length === 0 ? (
-                  <tr><td colSpan={6} style={{ textAlign: "center", padding: "3rem", color: "var(--admin-text-muted)" }}>No orders</td></tr>
+                  <tr><td colSpan={6} style={{ textAlign: "center", padding: "3rem", color: "var(--admin-text-muted)" }}>Chưa có đơn hàng</td></tr>
                 ) : orders.map((o) => (
                   <tr key={o.id}>
                     <td><code style={{ fontSize: "0.78rem", color: "var(--admin-text-muted)" }}>{"#" + (o.id ?? "").slice(0, 8)}</code></td>
                     <td style={{ fontSize: "0.82rem", color: "var(--admin-text-muted)" }}>{(o.userId ?? "").slice(0, 12) + "…"}</td>
                     <td style={{ fontWeight: 600 }}>{formatMoney(o.total ?? o.totalAmount ?? 0, o.currency ?? "usd")}</td>
-                    <td><span className={"admin-badge " + (STATUS_CLASS[o.status] ?? "")}>{o.status}</span></td>
-                    <td style={{ fontSize: "0.82rem", color: "var(--admin-text-muted)" }}>{new Date(o.createdAt).toLocaleDateString()}</td>
+                    <td><span className={"admin-badge " + (STATUS_CLASS[o.status] ?? "")}>{statusLabel(o.status)}</span></td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--admin-text-muted)" }}>{new Date(o.createdAt).toLocaleDateString("vi-VN")}</td>
                     <td>
                       <div style={{ display: "flex", gap: "0.375rem" }}>
-                        <a href={"/admin/orders/" + o.id} className="admin-btn-edit"><Eye size={13} /> View</a>
+                        <a href={"/admin/orders/" + o.id} className="admin-btn-edit"><Eye size={13} /> Xem</a>
                         <button className="admin-btn-ghost" style={{ padding: "0.375rem 0.625rem" }}><Pencil size={13} /></button>
                       </div>
                     </td>
@@ -89,9 +90,9 @@ export default function AdminOrdersPage() {
 
           {totalPages > 1 && (
             <div className={styles.pagination}>
-              <button className="admin-btn-ghost" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1}>Prev</button>
-              <span style={{ fontSize: "0.85rem", color: "var(--admin-text-muted)" }}>{"Page " + page + " of " + totalPages}</span>
-              <button className="admin-btn-ghost" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages}>Next</button>
+              <button className="admin-btn-ghost" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1}>Trước</button>
+              <span style={{ fontSize: "0.85rem", color: "var(--admin-text-muted)" }}>{"Trang " + page + " of " + totalPages}</span>
+              <button className="admin-btn-ghost" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages}>Tiếp</button>
             </div>
           )}
         </div>

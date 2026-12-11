@@ -129,7 +129,7 @@ const RegisterForm = () => {
                   className={styles.eyeBtn}
                   onClick={() => setShowPassword((v) => !v)}
                   tabIndex={-1}
-                  aria-label="Toggle password visibility"
+                  aria-label="Hiện hoặc ẩn mật khẩu"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -160,7 +160,7 @@ const RegisterForm = () => {
                   className={styles.eyeBtn}
                   onClick={() => setShowConfirm((v) => !v)}
                   tabIndex={-1}
-                  aria-label="Toggle confirm password visibility"
+                  aria-label="Hiện hoặc ẩn mật khẩu xác nhận"
                 >
                   {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>

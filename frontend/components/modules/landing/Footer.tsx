@@ -22,26 +22,26 @@ const Footer = () => {
 
           {/* Shop */}
           <div className={styles.section}>
-            <h4>Shop</h4>
+            <h4>Mua sắm</h4>
             <ul>
               <li>
-                <Link href="/">All products</Link>
+                <Link href="/">Tất cả sản phẩm</Link>
               </li>
               <li>
-                <Link href="/">Categories</Link>
+                <Link href="/">Danh mục</Link>
               </li>
               <li>
-                <Link href="/">New arrivals</Link>
+                <Link href="/">Hàng mới</Link>
               </li>
               <li>
-                <Link href="/">Deals</Link>
+                <Link href="/">Ưu đãi</Link>
               </li>
             </ul>
           </div>
 
           {/* Support */}
           <div className={styles.section}>
-            <h4>Support</h4>
+            <h4>Hỗ trợ</h4>
             <ul>
               <li>
                 <Link href="/">Trung tâm hỗ trợ</Link>
@@ -53,7 +53,7 @@ const Footer = () => {
                 <Link href="/">Thông tin cửa hàng</Link>
               </li>
               <li>
-                <Link href="/">Returns</Link>
+                <Link href="/">Đổi trả</Link>
               </li>
             </ul>
           </div>
@@ -80,11 +80,11 @@ const Footer = () => {
 
         {/* Bottom bar */}
         <div className={styles.bottom}>
-          <p>© {new Date().getFullYear()} Storefront. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} STOREFRONT. Bảo lưu mọi quyền.</p>
           <div className={styles.legal}>
-            <Link href="/">Privacy</Link>
-            <Link href="/">Terms</Link>
-            <Link href="/">Cookies</Link>
+            <Link href="/">Quyền riêng tư</Link>
+            <Link href="/">Điều khoản</Link>
+            <Link href="/">Cookie</Link>
           </div>
         </div>
       </div>

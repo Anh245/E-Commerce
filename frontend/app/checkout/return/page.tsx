@@ -21,9 +21,9 @@ export default function PaymentReturnPage() {
     // Drop Stripe client_secret from the address bar once the needed IDs are read.
     window.history.replaceState(null, "", window.location.pathname);
     const confirm = async () => {
-      if (!orderId || !paymentIntentId) throw new Error("Missing payment IDs");
+      if (!orderId || !paymentIntentId) throw new Error("Thiếu mã giao dịch thanh toán");
       const result = await PaymentService.confirmPayment({ orderId, paymentIntentId });
-      if (!result.success) throw new Error("Payment not confirmed");
+      if (!result.success) throw new Error("Chưa xác nhận thanh toán");
       await clearAllCart();
       sessionStorage.removeItem("checkout-order:" + user.id);
       setMessage("Thanh toán đã được máy chủ xác nhận thành công.");

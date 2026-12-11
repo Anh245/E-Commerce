@@ -1,4 +1,5 @@
 "use client";
+import { statusLabel } from "@/utils/ui-labels";
 import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import AdminHeader from "@/components/modules/admin/AdminHeader";
@@ -52,19 +53,19 @@ export default function AdminDashboardPage() {
   }, []);
 
   const STAT_CARDS = [
-    { label: "Recent Order Totals", value: Object.entries(stats.orderTotals).map(([currency, amount]) => formatMoney(amount, currency)).join(" / ") || formatMoney(0), change: "Latest 8 orders", up: true,  icon: TrendingUp,  iconColor: "#059669", iconBg: "#dcfce7" },
-    { label: "Total Orders",  value: String(stats.totalOrders),               change: "+8.3% this month",  up: true,  icon: ShoppingBag, iconColor: "#2563eb", iconBg: "#dbeafe" },
-    { label: "Total Users",   value: String(stats.totalUsers),                change: "+15.2% this month", up: true,  icon: Users,       iconColor: "#7c3aed", iconBg: "#ede9fe" },
-    { label: "Products",      value: String(stats.totalProducts),             change: "Manage stock",      up: false, icon: Package,     iconColor: "#d97706", iconBg: "#fef3c7" },
+    { label: "Giá trị đơn hàng gần đây", value: Object.entries(stats.orderTotals).map(([currency, amount]) => formatMoney(amount, currency)).join(" / ") || formatMoney(0), change: "8 đơn hàng gần nhất", up: true,  icon: TrendingUp,  iconColor: "#059669", iconBg: "#dcfce7" },
+    { label: "Tổng số đơn hàng",  value: String(stats.totalOrders),               change: "+8,3% tháng này",  up: true,  icon: ShoppingBag, iconColor: "#2563eb", iconBg: "#dbeafe" },
+    { label: "Tổng số người dùng",   value: String(stats.totalUsers),                change: "+15,2% tháng này", up: true,  icon: Users,       iconColor: "#7c3aed", iconBg: "#ede9fe" },
+    { label: "Sản phẩm",      value: String(stats.totalProducts),             change: "Quản lý tồn kho",      up: false, icon: Package,     iconColor: "#d97706", iconBg: "#fef3c7" },
   ];
 
-  const fmt = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const fmt = (d: string) => new Date(d).toLocaleDateString("vi-VN", { month: "short", day: "numeric", year: "numeric" });
 
   return (
     <>
       <AdminHeader
-        title="Dashboard Overview"
-        subtitle={new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+        title="Tổng quan quản trị"
+        subtitle={new Date().toLocaleDateString("vi-VN", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
       />
       <div className="admin-content">
         <div className={styles.statsGrid}>
@@ -89,8 +90,8 @@ export default function AdminDashboardPage() {
 
         <div className={"admin-card " + styles.tableCard}>
           <div className={styles.tableHeader}>
-            <h2 className={styles.sectionTitle}>Recent Orders</h2>
-            <a href="/admin/orders" className="admin-btn-ghost">View all</a>
+            <h2 className={styles.sectionTitle}>Đơn hàng gần đây</h2>
+            <a href="/admin/orders" className="admin-btn-ghost">Xem tất cả</a>
           </div>
           {isLoading ? (
             <div className={styles.loadingRows}>
@@ -101,23 +102,23 @@ export default function AdminDashboardPage() {
               <table className="admin-table">
                 <thead>
                   <tr>
-                    <th>Order ID</th><th>User ID</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th>
+                    <th>Mã đơn hàng</th><th>Mã người dùng</th><th>Số tiền</th><th>Trạng thái</th><th>Ngày</th><th>Thao tác</th>
                   </tr>
                 </thead>
                 <tbody>
                   {orders.length === 0 ? (
                     <tr>
-                      <td colSpan={6} style={{ textAlign: "center", color: "var(--admin-text-muted)", padding: "2rem" }}>No orders yet</td>
+                      <td colSpan={6} style={{ textAlign: "center", color: "var(--admin-text-muted)", padding: "2rem" }}>Chưa có đơn hàng</td>
                     </tr>
                   ) : orders.map((order) => (
                     <tr key={order.id}>
                       <td><span style={{ fontFamily: "monospace", fontSize: "0.8rem", color: "var(--admin-text-muted)" }}>{"#" + order.id.slice(0, 8)}</span></td>
                       <td style={{ fontSize: "0.85rem" }}>{(order.userId ?? "").slice(0, 12) + "…"}</td>
                       <td style={{ fontWeight: 600 }}>{formatMoney(order.total ?? order.totalAmount ?? 0, order.currency ?? "usd")}</td>
-                      <td><span className={"admin-badge " + (STATUS_CLASS[order.status] ?? "")}>{order.status}</span></td>
+                      <td><span className={"admin-badge " + (STATUS_CLASS[order.status] ?? "")}>{statusLabel(order.status)}</span></td>
                       <td style={{ color: "var(--admin-text-muted)", fontSize: "0.82rem" }}>{fmt(order.createdAt)}</td>
                       <td>
-                        <a href={"/admin/orders/" + order.id} className="admin-btn-edit"><Eye size={13} /> View</a>
+                        <a href={"/admin/orders/" + order.id} className="admin-btn-edit"><Eye size={13} /> Xem</a>
                       </td>
                     </tr>
                   ))}

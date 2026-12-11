@@ -41,6 +41,7 @@ export function StripePaymentProvicder({
   const options: StripeElementsOptions = {
     clientSecret,
     appearance,
+    locale: "vi",
   };
   return (
     <Elements stripe={stripePromise} options={options}>
@@ -83,8 +84,11 @@ export function StripePaymentForm({
       });
 
       if (error) {
-        setErrorMessage(error.message || " An error occured with you payment");
-        onError(error.message || "Payment failed");
+        const message = error.type === "card_error"
+          ? "Không thể thanh toán bằng thẻ này. Vui lòng kiểm tra thông tin thẻ hoặc thử thẻ khác."
+          : "Thanh toán không thành công. Vui lòng thử lại.";
+        setErrorMessage(message);
+        onError(message);
       } else if (paymentIntent?.status === "succeeded") {
         await onSuccess(paymentIntent.id);
       } else {
@@ -93,8 +97,8 @@ export function StripePaymentForm({
         );
       }
     } catch {
-      setErrorMessage("An unexpected error");
-      toast.error("Payment Error");
+      setErrorMessage("Đã xảy ra lỗi ngoài dự kiến");
+      toast.error("Lỗi thanh toán");
     } finally {
       setIsLoading(false);
     }

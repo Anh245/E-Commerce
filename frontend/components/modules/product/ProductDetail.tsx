@@ -36,8 +36,7 @@ const ProductDetail = ({ product }: { product: Product }) => {
         quantity,
       });
       setQuantity(1);
-      //alert("Added" + quantity + product.name + " to cart");
-      toast.success("Added" + quantity + product.name + " to cart");
+      toast.success(`Đã thêm ${quantity} × ${product.name} vào giỏ hàng.`);
     }
   };
   return (
@@ -66,8 +65,8 @@ const ProductDetail = ({ product }: { product: Product }) => {
               className={`${styles.stock} ${!isInStock ? styles.outOfStock : ""}`}
             >
               {isInStock
-                ? `${product.name} available in stock `
-                : "Out of stock"}
+                ? `Còn ${product.stock} sản phẩm trong kho`
+                : "Hết hàng"}
             </span>
 
             <hr className={styles.divider} />
@@ -75,24 +74,26 @@ const ProductDetail = ({ product }: { product: Product }) => {
             <hr className={styles.divider} />
             {isInStock && (
               <div className={styles.quantitySection}>
-                <label htmlFor="quantity" className={styles.label}>
-                  Quantity
-                </label>
-                <div className={styles.quantityControl}>
+                <span id="quantity-label" className={styles.label}>
+                  Số lượng
+                </span>
+                <div className={styles.quantityControl} role="group" aria-labelledby="quantity-label">
                   <button
+                    type="button"
                     className={styles.quantityButton}
                     onClick={handleDecrement}
                     disabled={quantity <= 1}
-                    aria-label="Decrease quantity"
+                    aria-label="Giảm số lượng"
                   >
                     -
                   </button>
-                  <span className={styles.quantityValue}>quantity</span>
+                  <output className={styles.quantityValue}>{quantity}</output>
                   <button
+                    type="button"
                     className={styles.quantityButton}
                     onClick={handleIncrement}
                     disabled={quantity >= product.stock}
-                    aria-label="Decrease quantity"
+                    aria-label="Tăng số lượng"
                   >
                     +
                   </button>
@@ -105,7 +106,7 @@ const ProductDetail = ({ product }: { product: Product }) => {
               onClick={handleAddToCart}
               disabled={!isInStock}
             >
-              {isInStock ? "Add a cart" : " Out of stock"}
+              {isInStock ? "Thêm vào giỏ hàng" : " Hết hàng"}
             </button>
 
             <p className={styles.sku}> SKU: {product.sku}</p>

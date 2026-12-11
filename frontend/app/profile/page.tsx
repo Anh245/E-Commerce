@@ -1,4 +1,5 @@
 "use client";
+import { statusLabel } from "@/utils/ui-labels";
 import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import Header from "@/components/modules/landing/Header";
@@ -43,7 +44,7 @@ export default function ProfilePage() {
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (pwForm.newPassword !== pwForm.confirmPassword) {
-      setPwMsg({ type: "error", text: "Passwords do not match" }); return;
+      setPwMsg({ type: "error", text: "Mật khẩu xác nhận không khớp" }); return;
     }
     setPwLoading(true);
     try {
@@ -51,10 +52,10 @@ export default function ProfilePage() {
         currentPassword: pwForm.currentPassword,
         newPassword: pwForm.newPassword,
       });
-      setPwMsg({ type: "success", text: "Password changed successfully!" });
+      setPwMsg({ type: "success", text: "Đổi mật khẩu thành công!" });
       setPwForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
-    } catch (err: any) {
-      setPwMsg({ type: "error", text: err?.response?.data?.message ?? "Failed to change password" });
+    } catch {
+      setPwMsg({ type: "error", text: "Không thể đổi mật khẩu. Vui lòng kiểm tra mật khẩu hiện tại rồi thử lại." });
     } finally { setPwLoading(false); }
   };
 
@@ -76,11 +77,11 @@ export default function ProfilePage() {
               ? `${displayUser.firstName} ${displayUser.lastName ?? ""}`.trim()
               : displayUser?.email}
           </h1>
-          <p className={styles.role}>Member</p>
+          <p className={styles.role}>Thành viên</p>
           <div className={styles.stats}>
-            <div className={styles.stat}><span className={styles.statNum}>{orders.length}</span><span className={styles.statLabel}>Orders</span></div>
+            <div className={styles.stat}><span className={styles.statNum}>{orders.length}</span><span className={styles.statLabel}>Đơn hàng</span></div>
             <div className={styles.statDivider} />
-            <div className={styles.stat}><span className={styles.statNum}>{payments.length}</span><span className={styles.statLabel}>Payments</span></div>
+            <div className={styles.stat}><span className={styles.statNum}>{payments.length}</span><span className={styles.statLabel}>Thanh toán</span></div>
           </div>
         </div>
 
@@ -88,10 +89,10 @@ export default function ProfilePage() {
           {/* Tabs */}
           <div className={styles.tabs}>
             {([
-              { key: "info",     label: "Personal Info", icon: User },
-              { key: "orders",   label: "Orders",        icon: ShoppingBag },
-              { key: "payments", label: "Payments",      icon: CreditCard },
-              { key: "password", label: "Password",      icon: Lock },
+              { key: "info",     label: "Thông tin cá nhân", icon: User },
+              { key: "orders",   label: "Đơn hàng",        icon: ShoppingBag },
+              { key: "payments", label: "Thanh toán",      icon: CreditCard },
+              { key: "password", label: "Mật khẩu",      icon: Lock },
             ] as const).map(({ key, label, icon: Icon }) => (
               <button
                 key={key}
@@ -107,14 +108,14 @@ export default function ProfilePage() {
           {activeTab === "info" && (
             <div className={styles.card}>
               <div className={styles.cardHeader}>
-                <h2>Personal Information</h2>
-                <button className={styles.editBtn}><Pencil size={14} /> Edit</button>
+                <h2>Thông tin cá nhân</h2>
+                <button className={styles.editBtn}><Pencil size={14} /> Chỉnh sửa</button>
               </div>
               <div className={styles.infoGrid}>
                 <div className={styles.infoItem}>
                   <span className={styles.infoIcon}><User size={15} /></span>
                   <div>
-                    <p className={styles.infoLabel}>Full Name</p>
+                    <p className={styles.infoLabel}>Họ và tên</p>
                     <p className={styles.infoValue}>
                       {displayUser?.firstName
                         ? `${displayUser.firstName} ${displayUser.lastName ?? ""}`.trim()
@@ -132,7 +133,7 @@ export default function ProfilePage() {
                 <div className={styles.infoItem}>
                   <span className={styles.infoIcon}><Phone size={15} /></span>
                   <div>
-                    <p className={styles.infoLabel}>Phone</p>
+                    <p className={styles.infoLabel}>Điện thoại</p>
                     <p className={styles.infoValue}>{(displayUser as any)?.phone ?? "—"}</p>
                   </div>
                 </div>
@@ -143,15 +144,15 @@ export default function ProfilePage() {
           {activeTab === "orders" && (
             <div className={styles.card}>
               <div className={styles.cardHeader}>
-                <h2>Order History</h2>
-                <a href="/orders" className={styles.viewAll}>View all <ArrowRight size={14} /></a>
+                <h2>Lịch sử đơn hàng</h2>
+                <a href="/orders" className={styles.viewAll}>Xem tất cả <ArrowRight size={14} /></a>
               </div>
               {isLoadingOrders ? (
                 <div className={styles.loadingList}>
                   {Array.from({ length: 3 }).map((_, i) => <div key={i} className={styles.skItem} />)}
                 </div>
               ) : orders.length === 0 ? (
-                <p className={styles.empty}>No orders yet. <a href="/products">Shop now →</a></p>
+                <p className={styles.empty}>Chưa có đơn hàng. <a href="/products">Mua sắm ngay →</a></p>
               ) : (
                 <div className={styles.orderList}>
                   {orders.slice(0, 5).map((o) => (
@@ -159,9 +160,9 @@ export default function ProfilePage() {
                       <div className={styles.orderIcon}><ShoppingBag size={16} /></div>
                       <div className={styles.orderInfo}>
                         <p className={styles.orderId}>#{o.id?.slice(0, 8)}</p>
-                        <p className={styles.orderDate}>{new Date(o.createdAt).toLocaleDateString()}</p>
+                        <p className={styles.orderDate}>{new Date(o.createdAt).toLocaleDateString("vi-VN")}</p>
                       </div>
-                      <span className={`admin-badge ${STATUS_CLASS[o.status] ?? ""}`}>{o.status}</span>
+                      <span className={`admin-badge ${STATUS_CLASS[o.status] ?? ""}`}>{statusLabel(o.status)}</span>
                       <span className={styles.orderAmount}>{formatMoney(o.total ?? o.totalAmount ?? 0, o.currency ?? "usd")}</span>
                     </div>
                   ))}
@@ -172,19 +173,19 @@ export default function ProfilePage() {
 
           {activeTab === "payments" && (
             <div className={styles.card}>
-              <div className={styles.cardHeader}><h2>Payment History</h2></div>
+              <div className={styles.cardHeader}><h2>Lịch sử thanh toán</h2></div>
               {payments.length === 0 ? (
-                <p className={styles.empty}>No payment history.</p>
+                <p className={styles.empty}>Chưa có giao dịch thanh toán.</p>
               ) : (
                 <div className={styles.orderList}>
                   {payments.map((p) => (
                     <div key={p.id} className={styles.orderRow}>
                       <div className={styles.orderIcon}><CreditCard size={16} /></div>
                       <div className={styles.orderInfo}>
-                        <p className={styles.orderId}>{p.method ?? "Payment"}</p>
-                        <p className={styles.orderDate}>{new Date(p.createdAt).toLocaleDateString()}</p>
+                        <p className={styles.orderId}>{p.method ?? "Thanh toán"}</p>
+                        <p className={styles.orderDate}>{new Date(p.createdAt).toLocaleDateString("vi-VN")}</p>
                       </div>
-                      <span className={`admin-badge ${p.status === "COMPLETED" ? "badge-delivered" : "badge-pending"}`}>{p.status}</span>
+                      <span className={`admin-badge ${["SUCCESS", "COMPLETED"].includes(p.status) ? "badge-delivered" : "badge-pending"}`}>{statusLabel(p.status)}</span>
                       <span className={styles.orderAmount}>{formatMoney(p.amount ?? 0, p.currency ?? "usd")}</span>
                     </div>
                   ))}
@@ -195,12 +196,12 @@ export default function ProfilePage() {
 
           {activeTab === "password" && (
             <div className={styles.card} style={{ maxWidth: 480 }}>
-              <div className={styles.cardHeader}><h2>Change Password</h2></div>
+              <div className={styles.cardHeader}><h2>Đổi mật khẩu</h2></div>
               <form onSubmit={handleChangePassword} className={styles.pwForm}>
                 {(["currentPassword", "newPassword", "confirmPassword"] as const).map((field) => (
                   <div key={field} className={styles.formGroup}>
                     <label className={styles.label}>
-                      {field === "currentPassword" ? "Current Password" : field === "newPassword" ? "New Password" : "Confirm New Password"}
+                      {field === "currentPassword" ? "Mật khẩu hiện tại" : field === "newPassword" ? "Mật khẩu mới" : "Xác nhận mật khẩu mới"}
                     </label>
                     <input
                       type="password"
@@ -218,7 +219,7 @@ export default function ProfilePage() {
                   </div>
                 )}
                 <button type="submit" className={styles.submitBtn} disabled={pwLoading}>
-                  {pwLoading ? "Saving…" : "Change Password"}
+                  {pwLoading ? "Đang lưu…" : "Đổi mật khẩu"}
                 </button>
               </form>
             </div>

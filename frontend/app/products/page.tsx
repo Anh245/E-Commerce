@@ -19,7 +19,7 @@ export default function ProductsPage() {
 
 export function generateMetadata() {
   return {
-    title: "Product Catalog | Storefront",
-    description: "Browse and search the Storefront product collection.",
+    title: "Danh mục sản phẩm | STOREFRONT",
+    description: "Duyệt và tìm kiếm sản phẩm tại STOREFRONT.",
   };
 }

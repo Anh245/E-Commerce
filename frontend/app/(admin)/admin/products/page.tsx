@@ -37,14 +37,14 @@ export default function AdminProductsPage() {
   }, [page, search, refresh]);
 
   const getStockBadge = (stock: number) => {
-    if (stock <= 0) return <span className="admin-badge badge-cancelled">Out of Stock</span>;
-    if (stock <= 10) return <span className="admin-badge badge-pending">{"Low Stock (" + stock + ")"}</span>;
-    return <span className="admin-badge badge-delivered">{"In Stock (" + stock + ")"}</span>;
+    if (stock <= 0) return <span className="admin-badge badge-cancelled">Hết hàng</span>;
+    if (stock <= 10) return <span className="admin-badge badge-pending">{"Sắp hết hàng (" + stock + ")"}</span>;
+    return <span className="admin-badge badge-delivered">{"Còn hàng (" + stock + ")"}</span>;
   };
 
   return (
     <>
-      <AdminHeader title="Products Management" subtitle={meta.total + " products total"} />
+      <AdminHeader title="Quản lý sản phẩm" subtitle={meta.total + " sản phẩm"} />
       <div className="admin-content">
         {loadError && <p role="alert">{loadError} <button onClick={fetchProducts}>Thử lại</button></p>}
         <div className="admin-card" style={{ padding: 0, overflow: "hidden" }}>
@@ -54,13 +54,13 @@ export default function AdminProductsPage() {
               <input
                 className="admin-input"
                 style={{ paddingLeft: "2.25rem" }}
-                placeholder="Search products..."
+                placeholder="Tìm sản phẩm..."
                 value={search}
                 onChange={(e) => { setIsLoading(true); setSearch(e.target.value); setPage(1); }}
               />
             </div>
             <div style={{ display: "flex", gap: "0.5rem" }}>
-              <button className="admin-btn-ghost"><Filter size={15} /> Filter</button>
+              <button className="admin-btn-ghost"><Filter size={15} /> Lọc</button>
               <button className="admin-btn-primary" onClick={() => setEditing(null)}><Plus size={15} /> Thêm sản phẩm</button>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default function AdminProductsPage() {
           <div style={{ overflowX: "auto" }}>
             <table className="admin-table">
               <thead>
-                <tr><th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+                <tr><th>Sản phẩm</th><th>SKU</th><th>Danh mục</th><th>Giá</th><th>Tồn kho</th><th>Thao tác</th></tr>
               </thead>
               <tbody>
                 {isLoading ? Array.from({ length: 6 }).map((_, i) => (
@@ -76,7 +76,7 @@ export default function AdminProductsPage() {
                     <td key={j}><div className={styles.skRow} /></td>
                   ))}</tr>
                 )) : products.length === 0 ? (
-                  <tr><td colSpan={6} style={{ textAlign: "center", padding: "3rem", color: "var(--admin-text-muted)" }}>No products found</td></tr>
+                  <tr><td colSpan={6} style={{ textAlign: "center", padding: "3rem", color: "var(--admin-text-muted)" }}>Không tìm thấy sản phẩm</td></tr>
                 ) : products.map((p) => (
                   <tr key={p.id}>
                     <td>
@@ -105,9 +105,9 @@ export default function AdminProductsPage() {
 
           {meta.totalPages > 1 && (
             <div className={styles.pagination}>
-              <button className="admin-btn-ghost" onClick={() => { setIsLoading(true); setPage((p) => Math.max(1, p - 1)); }} disabled={page === 1}>Prev</button>
-              <span style={{ fontSize: "0.85rem", color: "var(--admin-text-muted)" }}>{"Page " + page + " of " + meta.totalPages}</span>
-              <button className="admin-btn-ghost" onClick={() => { setIsLoading(true); setPage((p) => Math.min(meta.totalPages, p + 1)); }} disabled={page >= meta.totalPages}>Next</button>
+              <button className="admin-btn-ghost" onClick={() => { setIsLoading(true); setPage((p) => Math.max(1, p - 1)); }} disabled={page === 1}>Trước</button>
+              <span style={{ fontSize: "0.85rem", color: "var(--admin-text-muted)" }}>{"Trang " + page + " of " + meta.totalPages}</span>
+              <button className="admin-btn-ghost" onClick={() => { setIsLoading(true); setPage((p) => Math.min(meta.totalPages, p + 1)); }} disabled={page >= meta.totalPages}>Tiếp</button>
             </div>
           )}
         </div>

@@ -1,4 +1,5 @@
 "use client";
+import { orderFilterLabel, statusLabel } from "@/utils/ui-labels";
 import { formatMoney } from "@/utils/money";
 import React, { useEffect, useState } from "react";
 import Header from "@/components/modules/landing/Header";
@@ -51,8 +52,8 @@ export default function OrdersPage() {
           <div className={styles.pageHeader}>
             <div className={styles.iconWrap}><ShoppingBag size={24} /></div>
             <div>
-              <h1 className={styles.title}>My Orders</h1>
-              <p className={styles.subtitle}>{total} orders total</p>
+              <h1 className={styles.title}>Đơn hàng của tôi</h1>
+              <p className={styles.subtitle}>{total} đơn hàng</p>
             </div>
           </div>
 
@@ -63,7 +64,7 @@ export default function OrdersPage() {
                 key={tab}
                 className={`${styles.tab} ${activeTab === tab ? styles.tabActive : ""}`}
                 onClick={() => { setActiveTab(tab); setPage(1); }}
-              >{tab}</button>
+              >{orderFilterLabel(tab)}</button>
             ))}
           </div>
 
@@ -74,8 +75,8 @@ export default function OrdersPage() {
           ) : orders.length === 0 ? (
             <div className={styles.empty}>
               <ShoppingBag size={40} strokeWidth={1} />
-              <p>No orders found.</p>
-              <Link href="/products" className={styles.shopBtn}>Browse Products</Link>
+              <p>Không tìm thấy đơn hàng.</p>
+              <Link href="/products" className={styles.shopBtn}>Xem sản phẩm</Link>
             </div>
           ) : (
             <div className={styles.orderList}>
@@ -83,18 +84,18 @@ export default function OrdersPage() {
                 <div key={o.id} className={styles.orderCard}>
                   <div className={styles.orderTop}>
                     <div>
-                      <p className={styles.orderId}>Order #{o.id?.slice(0, 8)}</p>
-                      <p className={styles.orderDate}>{new Date(o.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+                      <p className={styles.orderId}>Đơn hàng #{o.id?.slice(0, 8)}</p>
+                      <p className={styles.orderDate}>{new Date(o.createdAt).toLocaleDateString("vi-VN", { year: "numeric", month: "long", day: "numeric" })}</p>
                     </div>
                     <div className={styles.orderRight}>
-                      <span className={`admin-badge ${STATUS_CLASS[o.status] ?? ""}`}>{o.status}</span>
+                      <span className={`admin-badge ${STATUS_CLASS[o.status] ?? ""}`}>{statusLabel(o.status)}</span>
                       <span className={styles.amount}>{formatMoney(o.total ?? o.totalAmount ?? 0, o.currency ?? "usd")}</span>
                     </div>
                   </div>
                   <div className={styles.orderBottom}>
-                    <p className={styles.address}>{o.shippingAddress || "No address"}</p>
+                    <p className={styles.address}>{o.shippingAddress || "Chưa có địa chỉ"}</p>
                     <Link href={`/orders/${o.id}`} className={styles.viewBtn}>
-                      <Eye size={14} /> View Details
+                      <Eye size={14} /> Xem chi tiết
                     </Link>
                   </div>
                 </div>
@@ -104,9 +105,9 @@ export default function OrdersPage() {
 
           {Math.ceil(total / limit) > 1 && (
             <div className={styles.pagination}>
-              <button className={styles.pgBtn} onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}>← Prev</button>
-              <span>Page {page} of {Math.ceil(total / limit)}</span>
-              <button className={styles.pgBtn} onClick={() => setPage(p => Math.min(Math.ceil(total / limit), p + 1))} disabled={page >= Math.ceil(total / limit)}>Next →</button>
+              <button className={styles.pgBtn} onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}>← Trước</button>
+              <span>Trang {page} / {Math.ceil(total / limit)}</span>
+              <button className={styles.pgBtn} onClick={() => setPage(p => Math.min(Math.ceil(total / limit), p + 1))} disabled={page >= Math.ceil(total / limit)}>Tiếp →</button>
             </div>
           )}
         </div>

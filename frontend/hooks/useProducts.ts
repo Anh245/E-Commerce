@@ -30,7 +30,7 @@ export function useProducts() {
         setMeta(response.meta);
         return response;
       } catch {
-        if (!signal?.aborted) setError("Unable to load products. Please try again.");
+        if (!signal?.aborted) setError("Không tải được danh sách sản phẩm. Vui lòng thử lại.");
         return null;
       } finally {
         if (!signal?.aborted) setIsLoading(false);
@@ -52,11 +52,9 @@ export function useProducts() {
           return response;
         }
 
-        throw new Error("Product not found");
-      } catch (error) {
-        const messsage = "Failed to load product" + error;
-
-        setError(messsage);
+        throw new Error("Không tìm thấy sản phẩm");
+      } catch {
+        setError("Không tải được sản phẩm. Vui lòng thử lại.");
         return null;
       } finally {
         setIsLoading(false);

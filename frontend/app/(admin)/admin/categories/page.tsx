@@ -17,25 +17,25 @@ export default function AdminCategoriesPage() {
   }, []);
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this category?")) return;
+    if (!confirm("Bạn có muốn xóa danh mục này?")) return;
     try {
       await CategoryService.deleteCategory(id);
       setCategories((prev) => prev.filter((c) => c.id !== id));
-    } catch { alert("Cannot delete category with associated products."); }
+    } catch { alert("Không thể xóa danh mục còn chứa sản phẩm."); }
   };
 
   return (
     <>
-      <AdminHeader title="Categories Management" subtitle={categories.length + " categories"} />
+      <AdminHeader title="Quản lý danh mục" subtitle={categories.length + " danh mục"} />
       <div className="admin-content">
         <div className="admin-card" style={{ padding: 0, overflow: "hidden" }}>
           <div style={{ padding: "1rem 1.5rem", borderBottom: "1px solid var(--admin-border)", display: "flex", justifyContent: "flex-end" }}>
-            <button className="admin-btn-primary"><Plus size={15} /> Add Category</button>
+            <button className="admin-btn-primary"><Plus size={15} /> Thêm danh mục</button>
           </div>
           <div style={{ overflowX: "auto" }}>
             <table className="admin-table">
               <thead>
-                <tr><th>Name</th><th>Slug</th><th>Description</th><th>Status</th><th>Actions</th></tr>
+                <tr><th>Tên</th><th>Đường dẫn</th><th>Mô tả</th><th>Trạng thái</th><th>Thao tác</th></tr>
               </thead>
               <tbody>
                 {isLoading ? Array.from({ length: 4 }).map((_, i) => (
@@ -43,13 +43,13 @@ export default function AdminCategoriesPage() {
                     <td key={j}><div style={{ height: 16, background: "#f1f5f9", borderRadius: 4 }} /></td>
                   ))}</tr>
                 )) : categories.length === 0 ? (
-                  <tr><td colSpan={5} style={{ textAlign: "center", padding: "3rem", color: "var(--admin-text-muted)" }}>No categories</td></tr>
+                  <tr><td colSpan={5} style={{ textAlign: "center", padding: "3rem", color: "var(--admin-text-muted)" }}>Chưa có danh mục</td></tr>
                 ) : categories.map((c) => (
                   <tr key={c.id}>
                     <td style={{ fontWeight: 500 }}>{c.name}</td>
                     <td><code style={{ fontSize: "0.78rem", color: "var(--admin-text-muted)" }}>{c.slug}</code></td>
                     <td style={{ color: "var(--admin-text-muted)", fontSize: "0.83rem", maxWidth: 240, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.description || "—"}</td>
-                    <td><span className={"admin-badge " + (c.isActive ? "badge-delivered" : "badge-cancelled")}>{c.isActive ? "Active" : "Inactive"}</span></td>
+                    <td><span className={"admin-badge " + (c.isActive ? "badge-delivered" : "badge-cancelled")}>{c.isActive ? "Đang hoạt động" : "Ngừng hoạt động"}</span></td>
                     <td>
                       <div style={{ display: "flex", gap: "0.375rem" }}>
                         <button className="admin-btn-edit"><Pencil size={13} /></button>
